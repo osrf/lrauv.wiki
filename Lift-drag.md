@@ -14,3 +14,6 @@ upward | 3-vector representing the direction of lift or drag. | [0 0 -1]
 alpha_stall | Angle of attack at stall point; the peak angle of attack. | 9.5 degrees (.17 rad)
 cla_stall | The ratio of coefficient of lift and alpha slope after stall. Slope of the second portion of the alpha-lift coefficient curve. | -1.1 (alpha in radians)
 cda_stall | The ratio of coefficient of drag and alpha slope after stall. | .030 (alpha in radians)
+
+
+Refer to [Gazebo: Tutorial: Aerodynamics](http://gazebosim.org/tutorials?tut=aerodynamics&cat=physics)
