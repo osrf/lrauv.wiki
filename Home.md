@@ -80,7 +80,7 @@ Welcome to the lrauv wiki!
    Muw   =  105.660262 kg;     // Muw   , kg
    Mwabw =  -58.113144 kg;     // Mw|w| , kg
    Npq   =  -33.463086 kg-m2;  // Npq   , kg-m^2
-   Nrabr = -632.698957 kg-m2;  // Nr|r| , kg-m^2
+   Nrabr = -632.698957 kg-m2;  // Nr|r| , kg-m^2*rad^2
    Nur   =  -61.182063 kg-m;   // Nur   , kg-m
    Nuv   = -105.660262 kg;     // Nuv   , kg
    Nvabv =   58.113144 kg;     // Nv|v| , kg
