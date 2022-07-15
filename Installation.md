@@ -1,4 +1,4 @@
-There are two options to install and use the LRAUV, you can install it natively on your machine by [building the repository from source](https://github.com/osrf/lrauv/wiki/Installation#build-from-source) or you can [generate a docker container](https://github.com/osrf/lrauv/wiki/Installation#Generate and use a container for this repository) and work with it instead.
+There are two options to install and use the LRAUV, you can install it natively on your machine by [building the repository from source](https://github.com/osrf/lrauv/wiki/Installation#build-from-source) or you can [generate a docker container](https://github.com/osrf/lrauv/wiki/Installation#Generate-and-use-a-container-for-this-repository) and work with it instead.
 
 ## Build From Source
 
