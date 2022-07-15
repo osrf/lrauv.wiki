@@ -61,9 +61,9 @@ colcon build --cmake-args "-DBUILD_TESTING=ON"
 > See more on [this tutorial](https://ignitionrobotics.org/api/common/4.4/profiler.html)
 
 
-## Using Docker for this repository
+## Generate and use a container for this repository
 
-Optionally, you may choose to build this repository using Docker, for
+Optionally, you may choose to build this repository using `Docker`, for
 convenience.
 Make sure you have a recent version of [Docker](https://docs.docker.com/) and
 [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)
