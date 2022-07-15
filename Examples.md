@@ -1,4 +1,4 @@
-# Test simulation in Ignition standalone (without MBARI integration)
+## Test simulation in Ignition standalone (without MBARI integration)
 
 This repo comes with an empty example world. To run this example world simply
 source the colcon workspace and run:
@@ -18,28 +18,7 @@ In order to start the keyboard teoperation:
 LRAUV_keyboard_teleop
 ```
 
-## To test simulation in Ignition standalone (without MBARI integration)
-
-This package comes with an empty example world. To run this example world simply
-source the colcon workspace and run:
-```
-. install/setup.bash
-ign gazebo buoyant_tethys.sdf
-```
-
-Send example commands to move some joints:
-```
-LRAUV_example_controller
-```
-
-Keyboard teleop:
-```
-LRAUV_keyboard_teleop
-```
-
-> Tip: Type `LRAUV_` and press tab for autocomplete to show more example examples.
-
-## To test integration with MBARI LRAUV code base
+## Test integration with MBARI LRAUV code base
 
 MBARI's code base lives in a separate, private repository.
 For people with access,
