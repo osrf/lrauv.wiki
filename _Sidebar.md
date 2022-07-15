@@ -3,7 +3,7 @@
 ***
 [Installation](https://github.com/osrf/lrauv/wiki/Installation)
 
-Examples
+[Examples](https://github.com/osrf/lrauv/wiki/Examples)
 
 Configuration
 
