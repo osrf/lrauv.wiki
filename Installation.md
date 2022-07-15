@@ -59,3 +59,22 @@ colcon build --cmake-args "-DBUILD_TESTING=ON"
 
 > You can pass `--cmake-args ' -DENABLE_PROFILER=1'` to use the profiler.
 > See more on [this tutorial](https://ignitionrobotics.org/api/common/4.4/profiler.html)
+
+
+## Using Docker for this repository
+
+Optionally, you may choose to build this repository using Docker, for
+convenience.
+Make sure you have a recent version of [Docker](https://docs.docker.com/) and
+[nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)
+installed. Next, simply run the following command:
+```
+docker/build_and_run_docker.sh
+```
+
+To join in a separate terminal, remember to source Ignition and the workspace:
+```
+docker/join.sh mbari_lrauv
+. /home/ign_ws/install/setup.bash
+. /home/colcon_ws/install/setup.bash
+```
