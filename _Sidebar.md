@@ -1,19 +1,20 @@
 ### Getting Started
 
 ***
-[Installation](https://github.com/osrf/lrauv/wiki/Installation)
+1. [Installation](https://github.com/osrf/lrauv/wiki/Installation)
 
-Examples
+2. Examples
 
-Configuration
+
+3. Configuration
 
 ### LRAUV Intrinsics
 ***
-Architectural overview
+4. Architectural overview
 
-API
+5. API
 
-Message definitions
+6. Message definitions
 
 ### Data Generation
 ***
