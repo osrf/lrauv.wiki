@@ -1,4 +1,4 @@
-
+There are two options to install and use the LRAUV, you can install it natively on your machine by building the repository from source or you can generate a docker container and work with it instead.
 
 ## Build From Source
 
