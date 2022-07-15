@@ -1,23 +1,19 @@
 ### Getting Started
 
 ***
-1. [Installation](https://github.com/osrf/lrauv/wiki/Installation)
- - Source
-* Docker
+[Installation](https://github.com/osrf/lrauv/wiki/Installation)
 
+Examples
 
-2. Examples
-
-
-3. Configuration
+Configuration
 
 ### LRAUV Intrinsics
 ***
-4. Architectural overview
+Architectural overview
 
-5. API
+API
 
-6. Message definitions
+Message definitions
 
 ### Data Generation
 ***
