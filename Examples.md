@@ -1,6 +1,6 @@
 1. [Test simulation in Ignition standalone (without MBARI integration)](https://github.com/osrf/lrauv/wiki/Examples#test-simulation-in-ignition-standalone-without-mbari-integration)
 2. [Test integration with MBARI LRAUV code base](https://github.com/osrf/lrauv/wiki/Examples#test-integration-with-mbari-lrauv-code-base)
-3. [Run missions designed for Ignition integration tests](https://github.com/osrf/lrauv#run-missions-designed-for-ignition-integration-tests)
+3. [Run missions designed for Ignition integration tests](https://github.com/osrf/lrauv/wiki/Examples#run-missions-designed-for-ignition-integration-tests)
 
 ## Test simulation in Ignition standalone (without MBARI integration)
 
