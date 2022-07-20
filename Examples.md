@@ -1,3 +1,7 @@
+1. Test simulation in Ignition standalone (without MBARI integration)
+2. Test integration with MBARI LRAUV code base
+3. Run missions designed for Ignition integration tests
+
 ## Test simulation in Ignition standalone (without MBARI integration)
 
 This repo comes with an empty example world. To run this example world simply
@@ -170,7 +174,7 @@ HorizontalControl-->HorizontalControl.rudderAngleAction=0.000000 rad
 SpeedControl-->SpeedControl.propOmegaAction=0.000000 rad/s
 ```
 
-### Run missions designed for Ignition integration tests
+## Run missions designed for Ignition integration tests
 
 The following are "unit test" missions that test one or two actuators at a time.
 Run one at a time, in separate runs of Ignition and the Main Vehicle Application
