@@ -13,7 +13,7 @@
 ***
 Architectural overview
 
-API
+[API](https://github.com/osrf/lrauv/wiki/API)
 
 Message definitions
 
