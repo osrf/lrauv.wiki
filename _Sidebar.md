@@ -9,7 +9,7 @@
 
 [Debugging](https://github.com/osrf/lrauv/wiki/Debugging)
 
-### LRAUV Intrinsics
+### LRAUV Simulation Intrinsics
 ***
 Architectural overview
 
