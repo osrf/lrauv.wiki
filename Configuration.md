@@ -1,6 +1,7 @@
 1. [Running Multiple Vehicles](#running-multiple-vehicles)
 2. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
 3. [Loading Science Data](#loading-science-data)
+4. Configuring the Communications Model for the Acoustics Subsystem
 
 ## Running Multiple Vehicles
 
