@@ -15,7 +15,7 @@ ign gazebo buoyant_tethys.sdf
 You should see Gazebo Sim with the LRAUV like this:
 
 <p align="center">
-  <img width="50%" src="https://user-images.githubusercontent.com/3855564/179885419-6767f3d5-0f2e-4950-948a-331d942e5230.png" alt="Gazebo Sim LRAUV sdf">
+  <img width="70%" src="https://user-images.githubusercontent.com/3855564/179885419-6767f3d5-0f2e-4950-948a-331d942e5230.png" alt="Gazebo Sim LRAUV sdf">
 </p>
 
 Now, example commands can be sent to move some joints:
