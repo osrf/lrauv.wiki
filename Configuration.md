@@ -71,13 +71,17 @@ For example, loading without levels:
 
 `ign gazebo -v 4 portuguese_ledge.sdf`
 
-![portuguese_ledge_no_levels](https://user-images.githubusercontent.com/5751272/159629754-9206a9fe-eeed-4afc-a516-5c25a9fbdaf6.png)
+<p align="center">
+  <img width="70%" src="https://user-images.githubusercontent.com/5751272/159629754-9206a9fe-eeed-4afc-a516-5c25a9fbdaf6.png" alt="Portuguese Ledge no levels">
+</p>
 
 And with levels:
 
 `ign gazebo -v 4 portuguese_ledge.sdf --levels`
 
-![portuguese_ledge_no_levels](https://user-images.githubusercontent.com/5751272/159813230-809d1cad-b3f5-457a-af19-3752bec0710f.gif)
+<p align="center">
+  <img width="70%" src="https://user-images.githubusercontent.com/5751272/159813230-809d1cad-b3f5-457a-af19-3752bec0710f.gif" alt="Portuguese Ledge levels">
+</p>
 
 ### Troubleshoot
 
@@ -95,10 +99,68 @@ to let the system finish loading, before issuing control commands.
 
 On the MBARI Main Vehicle Application side, all values during the run are
 stored to disk.
-They can be retrieved after the run and plotted for debugging purposes.
+They can be retrieved after the run and plotted for debugging purposes:
 
-See [`lrauv_ignition_plugins/plots/README.md`](https://github.com/osrf/lrauv/blob/main/lrauv_ignition_plugins/plots/README.md)
-for instructions to unserialize and scripts for plotting.
+1. Install dependencies
+
+```
+$ pip3 install matplotlib numpy
+```
+
+2. Compile the prerquesities
+
+Compile the `unserialized` target if you haven't done so:
+```
+cd ~/lrauv_ws/src/lrauv-application
+make unserialize
+```
+
+3. Use it
+Every time a mission is run in the LRAUV application, it generates
+some log files in `lrauv-application/Logs/`. For example, run a mission:
+
+```
+$ bin/LRAUV
+> run RegressionTests/IgnitionTests/testYoYoCircle.xml
+```
+
+* Now generate the CSV
+
+
+    Use a script to unserialize the relevant variables and output a csv file:
+
+    ```
+    ./unserialize_for_plotting.sh
+    ```
+
+    By default, it unserializes `lrauv-application/Logs/latest` directory, which
+    is a symbolic link to the log directory from the last run. The output goes
+    to `./missions/tmp/tmp.csv`.
+
+    To specify a different input log directory and a different output directory,
+    you can pass in the specific log directory under `lrauv-application/Logs/`
+    and the mission name, like so:
+
+    ```
+    ./unserialize_for_plotting.sh 20210811T002224 testYoYoCircle
+    ```
+
+    The unserialized output will go to `./missions/<missionName>`.
+
+    See more information on the top of `unserialize_for_plotting.sh`.
+
+* Generate the plots
+
+    Run a script to plot the relevant variables in appropriate subplots:
+
+    ```
+    python3 plot_missions.py <mission_name> <tmp>
+    ```
+
+    Where `<mission_name>` is the name of the mission, and `<tmp>` is the `tmp`
+    string, which if present, will plot values from `missions/tmp/tmp.csv`.
+
+    See more information on the top of `unserialize_for_plotting.sh`.
 
 ## Science data
 
