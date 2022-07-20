@@ -1,4 +1,8 @@
-### Multiple vehicles
+1. [Running Multiple Vehicles](#running-multiple-vehicles)
+2. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
+3. [Loading Science Data](#loading-science-data)
+
+## Running Multiple Vehicles
 
 Each instance of `bin/LRAUV` is tied to a single vehicle. In order to work
 with multiple vehicles, multiple instances of `bin/LRAUV` must be spun up.
@@ -58,7 +62,7 @@ for example:
 1. `~/lrauv_ws/src/lrauv-application-2/bin/LRAUV`
 1. Start more `bin/LRAUV` as needed
 
-## Levels
+## Improve Performance on Large Environments: Enable Levels
 
 Some worlds support [levels](https://ignitionrobotics.org/api/gazebo/6.7/levels.html).
 Levels are turned off by default, which means that all heightmap tiles will
@@ -83,7 +87,7 @@ And with levels:
   <img width="70%" src="https://user-images.githubusercontent.com/5751272/159813230-809d1cad-b3f5-457a-af19-3752bec0710f.gif" alt="Portuguese Ledge levels">
 </p>
 
-## Science data
+## Loading Science data
 
 Science data can be read from a csv file with the following recognized field
 names in the first line of the file:
