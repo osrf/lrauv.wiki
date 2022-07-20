@@ -1,6 +1,6 @@
-1. Run the original MBARI LRAUV command-line simulation
-2. Using Debug Container to debug the simulator
-3. Unserializing and plotting values
+1. [Run the original MBARI LRAUV command-line simulation]()
+2. [Using Debug Container to debug the simulator]()
+3. [Unserializing and plotting values]()
 
 ## Run the original MBARI LRAUV command-line simulation
 
