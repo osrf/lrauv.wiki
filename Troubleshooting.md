@@ -91,3 +91,81 @@ This will build a new container with the source code and launch a tmux session. 
 
 ![tmux_debug](https://user-images.githubusercontent.com/542272/137456870-a0eed740-7206-43c1-8ccf-215148ad4675.gif)
 
+### Troubleshoot
+
+After issuing control commands, for example, rudder and thrust, if you then
+notice that the vehicle gets some commands by itself, such as a non-zero
+elevator angle, this is because a preloaded mission is being loaded, and you
+need to wait to issue the control commands after it is done loading.
+Make sure to use
+```
+quick on
+```
+to let the system finish loading, before issuing control commands.
+
+#### Unserializing and plotting values
+
+On the MBARI Main Vehicle Application side, all values during the run are
+stored to disk.
+They can be retrieved after the run and plotted for debugging purposes:
+
+1. Install dependencies
+
+```
+$ pip3 install matplotlib numpy
+```
+
+2. Compile the prerquesities
+
+Compile the `unserialized` target if you haven't done so:
+```
+cd ~/lrauv_ws/src/lrauv-application
+make unserialize
+```
+
+3. Use it
+Every time a mission is run in the LRAUV application, it generates
+some log files in `lrauv-application/Logs/`. For example, run a mission:
+
+```
+$ bin/LRAUV
+> run RegressionTests/IgnitionTests/testYoYoCircle.xml
+```
+
+* Now generate the CSV
+
+
+    Use a script to unserialize the relevant variables and output a csv file:
+
+    ```
+    ./unserialize_for_plotting.sh
+    ```
+
+    By default, it unserializes `lrauv-application/Logs/latest` directory, which
+    is a symbolic link to the log directory from the last run. The output goes
+    to `./missions/tmp/tmp.csv`.
+
+    To specify a different input log directory and a different output directory,
+    you can pass in the specific log directory under `lrauv-application/Logs/`
+    and the mission name, like so:
+
+    ```
+    ./unserialize_for_plotting.sh 20210811T002224 testYoYoCircle
+    ```
+
+    The unserialized output will go to `./missions/<missionName>`.
+
+    See more information on the top of `unserialize_for_plotting.sh`.
+
+* Generate the plots
+
+    Run a script to plot the relevant variables in appropriate subplots:
+
+    ```
+    python3 plot_missions.py <mission_name> <tmp>
+    ```
+
+    Where `<mission_name>` is the name of the mission, and `<tmp>` is the `tmp`
+    string, which if present, will plot values from `missions/tmp/tmp.csv`.
+
+    See more information on the top of `unserialize_for_plotting.sh`.
