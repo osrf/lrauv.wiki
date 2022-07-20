@@ -1,6 +1,6 @@
-1. [Run the original MBARI LRAUV command-line simulation]()
-2. [Using Debug Container to debug the simulator]()
-3. [Unserializing and plotting values]()
+1. [Run the original MBARI LRAUV command-line simulation](#run-the-original-mbari-lrauv-command-line-simulation)
+2. [Using Debug Container to debug the simulator](#using-debug-container-to-debug-the-simulator)
+3. [Unserializing and plotting values](#unserializing-and-plotting-values)
 
 ## Run the original MBARI LRAUV command-line simulation
 
@@ -119,7 +119,7 @@ $ bin/LRAUV
 > run RegressionTests/IgnitionTests/testYoYoCircle.xml
 ```
 
-* Now generate the CSV
+* Generate the CSV
 
 
     Use a script to unserialize the relevant variables and output a csv file:
