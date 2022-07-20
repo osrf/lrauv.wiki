@@ -1,9 +1,8 @@
 1. Run the original MBARI LRAUV command-line simulation
 2. Using Debug Container to debug the simulator
-3. 
+3. Unserializing and plotting values
 
-
-# Run the original MBARI LRAUV command-line simulation
+## Run the original MBARI LRAUV command-line simulation
 
 The original simulation (`SimDaemon`) is the baseline comparison for the
 Ignition simulation.
@@ -81,7 +80,7 @@ stop
 quit
 ```
 
-# Using Debug Container to debug the simulator
+## Using Debug Container to debug the simulator
 
 A simple dockerfile and tmux config exists that makes launching and debugging the different components of the project a lot easier. To use it simply run
 
@@ -91,19 +90,7 @@ This will build a new container with the source code and launch a tmux session. 
 
 ![tmux_debug](https://user-images.githubusercontent.com/542272/137456870-a0eed740-7206-43c1-8ccf-215148ad4675.gif)
 
-### Troubleshoot
-
-After issuing control commands, for example, rudder and thrust, if you then
-notice that the vehicle gets some commands by itself, such as a non-zero
-elevator angle, this is because a preloaded mission is being loaded, and you
-need to wait to issue the control commands after it is done loading.
-Make sure to use
-```
-quick on
-```
-to let the system finish loading, before issuing control commands.
-
-#### Unserializing and plotting values
+## Unserializing and plotting values
 
 On the MBARI Main Vehicle Application side, all values during the run are
 stored to disk.
