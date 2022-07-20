@@ -288,3 +288,15 @@ To terminate:
 ```
 >quit
 ```
+
+## Troubleshoot
+
+After issuing control commands, for example, rudder and thrust, if you then
+notice that the vehicle gets some commands by itself, such as a non-zero
+elevator angle, this is because a preloaded mission is being loaded, and you
+need to wait to issue the control commands after it is done loading.
+Make sure to use
+```
+quick on
+```
+to let the system finish loading, before issuing control commands.
