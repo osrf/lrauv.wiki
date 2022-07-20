@@ -7,6 +7,8 @@
 
 [Configuration](https://github.com/osrf/lrauv/wiki/Configuration)
 
+[Troubleshooting](https://github.com/osrf/lrauv/wiki/Troubleshooting)
+
 ### LRAUV Intrinsics
 ***
 Architectural overview
