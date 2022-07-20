@@ -5,7 +5,7 @@
 
 [Examples](https://github.com/osrf/lrauv/wiki/Examples)
 
-Configuration
+[Configuration](https://github.com/osrf/lrauv/wiki/Configuration)
 
 ### LRAUV Intrinsics
 ***
