@@ -61,7 +61,7 @@ colcon build --cmake-args "-DBUILD_TESTING=ON"
 > See more on [this tutorial](https://ignitionrobotics.org/api/common/4.4/profiler.html)
 
 
-## Generate and use a container for this repository
+## Generate and use a container
 
 Optionally, you may choose to build this repository using `Docker`, for
 convenience.
