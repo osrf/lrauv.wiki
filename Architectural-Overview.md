@@ -22,9 +22,7 @@ Doppler velocity log (DVL) sensor, built as a custom rendering sensor to leverag
 You can click on the following image to see it in action:
 
 <p align="center">
- <a href="https://www.youtube.com/watch?v=0x9NWOyLCDE">
-  <img width="40%" src="https://img.youtube.com/vi/0x9NWOyLCDE/0.jpg" alt="Doppler Velocity Log Sensor">
-</a>
+  <img width="40%" src="https://user-images.githubusercontent.com/3855564/180211382-f4137efb-1381-419b-a3ff-0bd1c6fc42b4.gif" alt="Doppler Velocity Log Sensor">
 </p>
 
 ### Range Bearing
