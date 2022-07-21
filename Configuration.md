@@ -3,6 +3,20 @@
 3. [Loading Science Data](#loading-science-data)
 4. Configuring the Communications Model for the Acoustics Subsystem
 
+Most of the configuration on the Gazebo Simulation side happens on the [SDFormat](http://sdformat.org) file that defines the world. SDFormat is an XML format that describes objects and environments for robot simulators, visualization, and control. You can learn more about its Specification, API and other documentation the [SDFormat project website](http://sdformat.org). 
+
+The SDFormat file will contain the details of the world to simulate as well as the plugins to load and their specific configuration. In order to load a plugin we only need to use the `<plugin>` tag accordingly. This is an example loading the physics plugin:
+```
+    <plugin
+      filename="ignition-gazebo-physics-system"
+      name="gz::sim::systems::Physics">
+    </plugin>
+```
+
+You can have a look at some of the world files provided to get familiar to how they are structured [here](https://github.com/osrf/lrauv/tree/main/lrauv_ignition_plugins/worlds).
+
+> TODO: add plugins here
+
 ## Running Multiple Vehicles
 
 Each instance of `bin/LRAUV` is tied to a single vehicle. In order to work
