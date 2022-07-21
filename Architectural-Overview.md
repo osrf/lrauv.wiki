@@ -95,7 +95,7 @@ This plugin adds UI controls over the Tethys class LRAUV. It allows the user to 
 Allows the user to spawn Tethys class LRAUV from the Gazebo UI panel.
 
 <p align="center">
-  <img width="60%" src="https://user-images.githubusercontent.com/3855564/180146067-bd11896b-1e9b-4704-a879-f234e736c856.png" alt="Spawn Panel  Plugin">
+  <img width="60%" src="https://user-images.githubusercontent.com/3855564/180167394-49628415-637e-4452-a16b-5149d7f6ee77.gif" alt="Spawn Panel  Plugin">
 </p>
 
 ### World Config Plugin
