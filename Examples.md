@@ -186,10 +186,16 @@ The following are "unit test" missions that test one or two actuators at a time.
 Run one at a time, in separate runs of Ignition and the Main Vehicle Application
 (`bin/LRAUV`):
 ```
+run RegressionTests/IgnitionTests/Default.xml
 run RegressionTests/IgnitionTests/testDepthVBS.xml
 run RegressionTests/IgnitionTests/testPitchMass.xml
 run RegressionTests/IgnitionTests/testPitchAndDepthMassVBS.xml
 run RegressionTests/IgnitionTests/testYoYoCircle.xml
+run RegressionTests/IgnitionTests/testScienceSensors.xml
+run RegressionTests/IgnitionTests/testThrusterStopAndGo.xml
+run RegressionTests/IgnitionTests/testAct.xml 
+run RegressionTests/IgnitionTests/testAcTracking.xml
+run RegressionTests/IgnitionTests/Startup.xml
 ```
 Some example behaviors are documented [here](https://github.com/osrf/lrauv/issues/21).
 
@@ -296,6 +302,7 @@ notice that the vehicle gets some commands by itself, such as a non-zero
 elevator angle, this is because a preloaded mission is being loaded, and you
 need to wait to issue the control commands after it is done loading.
 Make sure to use
+
 ```
 quick on
 ```
