@@ -1,5 +1,6 @@
 1. [Acoustic communications](#acoustic-communications)
 1. [The Doppler Velocity Log (DVL) Sensor](#the-doppler-velocity-log-dvl-sensor)
+1. [Hydrodynamics](#hydrodynamics)
 1. [Running Multiple Vehicles](#running-multiple-vehicles)
 1. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
 1. [Loading Science Data](#loading-science-data)
@@ -100,6 +101,60 @@ The following is an example of
     <reference_frame></reference_frame>
   </ignition:dvl>
 </sensor>
+```
+
+## Hydrodynamics
+
+This class provides hydrodynamic behaviour for underwater vehicles. It is based off [Brian Bingham's plugin for VRX](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Hydrodynamics.html) which in turn is based of fossen's equations described in "Guidance and Control of Ocean Vehicles" [1].
+
+These are the values that can be set via Plugin Parameters:
+
+* `<xDotU>` Added mass in surge.
+* `<yDotU>` Added mass in sway.
+* `<zDotW>` Added mass in heave.
+* `<kDotP>` Added mass in roll.
+* `<mDotQ>` Added mass in pitch.
+* `<nDotR>` Added mass in yaw.
+* `<xU>` Linear drag in surge.
+* `<xUU>` Quadratic drag in surge.
+* `<yV>` Linear drag in sway.
+* `<yVV>` Quadratic drag in sway.
+* `<zW>` Linear drag in heave.
+* `<zWW>` Quadratic drag in heave.
+* `<kP>` Linear drag in roll.
+* `<kPP>` Quadratic drag in roll.
+* `<mQ>` Linear drag in pitch.
+* `<mQQ>` Quadratic drag in pitch.
+* `<nR>` Linear drag in yaw.
+* `<nRR>` Quadratic drag in yaw.
+
+This an example of the configured hydrodynamics plugin:
+
+```
+<plugin
+  filename="HydrodynamicsPlugin"
+  name="tethys::HydrodynamicsPlugin">
+  <link_name>base_link</link_name>
+  <enable_coriolis>false</enable_coriolis>
+  <xDotU>-4.876161</xDotU>
+  <yDotV>-126.324739</yDotV>
+  <zDotW>-126.324739</zDotW>
+  <kDotP>0</kDotP>
+  <mDotQ>-33.46</mDotQ>
+  <nDotR>-33.46</nDotR>
+  <xUU>-6.2282</xUU>
+  <xU>0</xU>
+  <yVV>-601.27</yVV>
+  <yV>0</yV>
+  <zWW>-601.27</zWW>
+  <zW>0</zW>
+  <kPP>-0.1916</kPP>
+  <kP>0</kP>
+  <mQQ>-632.698957</mQQ>
+  <mQ>0</mQ>
+  <nRR>-632.698957</nRR>
+  <nR>0</nR>
+</plugin>
 ```
 
 ## Running Multiple Vehicles
@@ -216,3 +271,6 @@ Ignition window look and GUI Plugins config can be done through the XML file. Mo
       </plugin>
 ```
 
+
+#### Citations
+[1] Fossen, Thor I. "Guidance and control of ocean vehicles." University of Trondheim, Norway, _Printed by John Wiley & Sons, Chichester, England_, ISBN: 0 471 94113 1, Doctors Thesis (1999).
