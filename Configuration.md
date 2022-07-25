@@ -1,8 +1,9 @@
 1. [Acoustic communications](#acoustic-communications)
+1. []
 1. [Running Multiple Vehicles](#running-multiple-vehicles)
 1. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
 1. [Loading Science Data](#loading-science-data)
-1. [Ignition GUI and GUI Plugins]()
+1. [Ignition GUI and GUI Plugins](#ignition-gui-and-gui-plugins)
 
 The initial configuration of the Gazebo Simulation side happens on the [SDFormat](http://sdformat.org) file that defines the world. SDFormat is an XML format that describes objects and environments for robot simulators, visualization, and control. You can learn more about its Specification, API and other documentation the [SDFormat project website](http://sdformat.org). 
 
@@ -50,8 +51,56 @@ Here is a configuration example of the Acustics Comms Plugin:
 </plugin>
 ```
 
-## 
+## The Doppler Velocity log (DVL) sensor
 
+The Doppler velocity log (DVL) sensor is built as a custom rendering sensor to leverage GPU shaders for speed. By default, this sensor uses an x-forward, y-left, z-up coordinate frame to report all measurements. All acoustic beams' lobes are expected to face downwards. The configuration values that it accepts are the following:
+
+* `<arrangement>` describes the arrangement of acoustic beams in the DVL sensor frame. It may include a `degrees` attribute to signal use of degrees instead of radians for all angles within, defaulting to radians if left unspecified.
+* `<arrangement><beam>` describes one acoustic beam in the arrangement. May include an `id` attribute, defaulting to the last specified id plus 1 if left unspecified (or 0 if it's the first).
+* `<arrangement><beam><aperture>` sets the aperture angle for the acoustic beam's main lobe (modelled as a cone). Defaults to 90 degrees if left unspecified.
+* `<arrangement><beam><rotation>` sets the rotation angle of the acoustic beam's symmetry axis about the sensor frame z axis. Defaults to 0 degrees if left unspecified.
+* `<arrangement><beam><tilt>` sets the inclination angle of the acoustic beam's symmetry axis w.r.t. the sensor frame -z axis (ie. rotation about the -y axis). Defaults to 0 degrees if left unspecified.
+* `<arrangement><resolution>` sets the resolution of the beam arrangement at a 1 m distance. Defaults to 1 cm if left unspecified.
+* `<arrangement><visualize>` enables visual aids to evaluate acoustic beam arrangements. Beam lobes' are rendered and adjusted in size to match range measurements.
+* `<visualize>` enables visual aids to validate acoustic beam ranging. Beam shortest reflection paths are depicted.
+* `<noise>` sets the noise model for range measurements. Defaults to none if left unspecified
+* `<type>` sets the sensor type, either 'piston' or 'phased_array'. Defaults to unspecified.
+* `<minimum_range>` sets a lower bound for range measurements. Defaults to 1 cm if left unspecified.
+* `<maximum_range>` sets an upper bound for range measurements. Defaults to 100 m if left unspecified.
+* `<reference_frame>` sets a transform from the sensor frame to the reference frame in which all measurements are reported. Defaults to the identity transform.
+
+Note the tethys::DopplerVelocityLogSystem plugin must be loaded for these custom sensors to be picked up and setup:
+```
+<plugin
+  filename="DopplerVelocityLogSystem"
+  name="tethys::DopplerVelocityLogSystem">
+</plugin>
+```
+
+The following is an example of 
+
+```
+<sensor type="custom" ignition:type="dvl">
+  <ignition:dvl>
+    <arrangement degrees="true">
+      <beam id="1">
+        <aperture></aperture>
+        <rotation></rotation>
+        <tilt></tilt>
+      </beam>
+      <resolution></resolution>
+      <visualize></visualize>
+    </arrangement>
+    <visualize></visualize>
+    <noise type="gaussian">
+      <stddev></stddev>
+    </noise>
+    <minimum_range></minimum_range>
+    <maximum_range></maximum_range>
+    <reference_frame></reference_frame>
+  </ignition:dvl>
+</sensor>
+```
 
 ## Running Multiple Vehicles
 
