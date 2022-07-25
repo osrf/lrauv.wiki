@@ -1,9 +1,12 @@
+1. [Acoustic communications](#acoustic-communications)
 1. [Running Multiple Vehicles](#running-multiple-vehicles)
-2. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
-3. [Loading Science Data](#loading-science-data)
-4. Configuring the Communications Model for the Acoustics Subsystem
+1. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
+1. [Loading Science Data](#loading-science-data)
+1. [Ignition GUI and GUI Plugins]()
 
-Most of the configuration on the Gazebo Simulation side happens on the [SDFormat](http://sdformat.org) file that defines the world. SDFormat is an XML format that describes objects and environments for robot simulators, visualization, and control. You can learn more about its Specification, API and other documentation the [SDFormat project website](http://sdformat.org). 
+The initial configuration of the Gazebo Simulation side happens on the [SDFormat](http://sdformat.org) file that defines the world. SDFormat is an XML format that describes objects and environments for robot simulators, visualization, and control. You can learn more about its Specification, API and other documentation the [SDFormat project website](http://sdformat.org). 
+
+Some configuration can also be done through the ignition transport so please have a look at the [communications API] section for the different options.
 
 The SDFormat file will contain the details of the world to simulate as well as the plugins to load and their specific configuration. In order to load a plugin we only need to use the `<plugin>` tag accordingly. This is an example loading the physics plugin:
 ```
@@ -15,7 +18,40 @@ The SDFormat file will contain the details of the world to simulate as well as t
 
 You can have a look at some of the world files provided to get familiar to how they are structured [here](https://github.com/osrf/lrauv/tree/main/lrauv_ignition_plugins/worlds).
 
-> TODO: add plugins here
+## Acoustic communications
+
+The Acoustics Subsystem was designed to be very flexible. It consists of a data-bus on which all messages are publicly forwarded, a CommsModel which provides the environmental model that determines how a packet should be forwarded and whether or not the packet should be dropped or garbled. By default the Comms subsystem comes with a `SimpleAcousticModel` which only delays the transmission of the message based on the position of the transmitter and receiver in water. The comms model however is flexible enough so that we can apply the appropriate delays. New Comms subsytem models can be written, for that you can follow the instructions [here](https://github.com/osrf/lrauv/wiki/Writing-an-environmental-comms-model).
+
+The following options can be configured through the SDFormat file:
+
+* `<address>` : The address parameter. This is a 32 bit unsigned int which reflects the address which belongs to this vehicle. This will also create  the topics  `/comms/external/<address>/rx` on which this plugin will publish received messages and `/comms/external/<address>/tx` which this plugin subscribes to and publishes data.
+* `<model_plugin_file>` : This is the name of library containing the environmental comms Plugin. The file should be in your `$TETHYS_COMMS_MODEL` directory [Required].
+* `<model_name>` : This is the name of the environmental communications model. [Required]
+* `<link_name>` : The link to which the wireless transponder is attached to. [Required]
+* `<external_comms_prefix>` : Prefix on which to handle interaction between the application . [Optional, Defaults to `/comms/external`]
+* `<internal_comms_prefix>` : Prefix on which to send and listen for internal packets.  [Optional, Defaults to `/comms/internal`]
+* `<broadcast>` : This defaults to true. When enabled all receivers will receive all packets. If false, then packets will be directed only to specified receivers.  [Optional, Defaults to `/comms/internal`]
+* `<timestep>` : If defined this will allow the comms client to run at a higher clock resolution than the physics engine. This is useful when dealing with ranging. If the timestep is set larger than the physics engine dt then the engine will default to dt. Note: for consistency it is adviced that the dt is a multiple of timestep. [Optional. Seconds]
+
+All other parameters are forwarded to the specific communication model.
+
+Here is a configuration example of the Acustics Comms Plugin:
+
+```
+<plugin
+       filename="AcousticCommsPlugin"
+       name="tethys::AcousticCommsPlugin">
+       <address>2</address>
+       <model_plugin_file>simple_acoustic_model</model_plugin_file>
+       <model_name>tethys::SimpleAcousticModel</model_name>
+       <link_name>base_link</link_name>
+       <timestep>0.00001</timestep>
+       ...
+</plugin>
+```
+
+## 
+
 
 ## Running Multiple Vehicles
 
@@ -117,3 +153,17 @@ mass_concentration_of_chlorophyll_in_sea_water_ugram_per_liter
 eastward_sea_water_velocity_meter_per_sec
 northward_sea_water_velocity_meter_per_sec
 ```
+
+## Ignition GUI and GUI Plugins
+
+Ignition window look and GUI Plugins config can be done through the XML file. More information on how to configure the GUI and Ignition GUI plugin can be found [here](https://gazebosim.org/api/gui/6.4/config.html). This is an example for the Control Panel Plugin:
+
+```
+      <plugin filename="ControlPanelPlugin" name="Tethys Controls">
+        <ignition-gui>
+          <title>Tethys controls</title>
+          <property type="string" key="state">docked_collapsed</property>
+        </ignition-gui>
+      </plugin>
+```
+
