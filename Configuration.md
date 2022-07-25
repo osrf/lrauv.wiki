@@ -54,7 +54,7 @@ Here is a configuration example of the Acustics Comms Plugin:
 
 ## The Doppler Velocity Log (DVL) Sensor
 
-The Doppler velocity log (DVL) sensor is built as a custom rendering sensor to leverage GPU shaders for speed. By default, this sensor uses an x-forward, y-left, z-up coordinate frame to report all measurements. All acoustic beams' lobes are expected to face downwards. The configuration values that it accepts are the following:
+The Doppler Velocity Log (DVL) sensor is built as a custom rendering sensor to leverage GPU shaders for speed. By default, this sensor uses an x-forward, y-left, z-up coordinate frame to report all measurements. All acoustic beams' lobes are expected to face downwards. The configuration values that it accepts are the following:
 
 * `<arrangement>` describes the arrangement of acoustic beams in the DVL sensor frame. It may include a `degrees` attribute to signal use of degrees instead of radians for all angles within, defaulting to radians if left unspecified.
 * `<arrangement><beam>` describes one acoustic beam in the arrangement. May include an `id` attribute, defaulting to the last specified id plus 1 if left unspecified (or 0 if it's the first).
@@ -78,7 +78,7 @@ Note the tethys::DopplerVelocityLogSystem plugin must be loaded for these custom
 </plugin>
 ```
 
-The following is an example of 
+The following is an example of the configured DVL:
 
 ```
 <sensor type="custom" ignition:type="dvl">
@@ -128,7 +128,7 @@ These are the values that can be set via Plugin Parameters:
 * `<nR>` Linear drag in yaw.
 * `<nRR>` Quadratic drag in yaw.
 
-This an example of the configured hydrodynamics plugin:
+This is an example of the configured hydrodynamics plugin:
 
 ```
 <plugin
@@ -156,6 +156,33 @@ This an example of the configured hydrodynamics plugin:
   <nR>0</nR>
 </plugin>
 ```
+
+## Range Bearing
+
+These are the parameters that can be used to configure the Range Bearing plugin:
+
+* `<address>` - Address of the comms node you bind to.
+* `<namespace>` - The namespace on which this plugin should listen to
+  receive and respond to requests.
+* `<processing_delay>` - The amount of time which it will take for the
+  transponder to respond.
+* `<speed_of_sound>` - Speed of sound in the underlying medium.
+* `<link_name>` - The name of the link which holds the receiver.
+
+This is a configuration example:
+
+```
+<plugin
+  filename="RangeBearingPlugin"
+  name="tethys::RangeBearingPlugin">
+  <address>1</address>
+  <processing_delay>0.3</processing_delay>
+  <speed_of_sound>1500</speed_of_sound>
+  <link_name>acoustic_transponder</link_name>
+  <namespace>tethys</namespace>
+</plugin>
+```
+
 
 ## Running Multiple Vehicles
 
@@ -269,6 +296,24 @@ Ignition window look and GUI Plugins config can be done through the XML file. Mo
           <property type="string" key="state">docked_collapsed</property>
         </ignition-gui>
       </plugin>
+```
+
+### Reference Axis
+
+It accepts the following property:
+
+* `<fsk>` Indicates the model that should show a reference frame attached.
+
+And here is an example:
+
+```
+<plugin filename="ReferenceAxis" name="Reference axis">
+  <ignition-gui>
+    <title>Reference axis</title>
+    <property type="string" key="state">docked_collapsed</property>
+  </ignition-gui>
+  <fsk>tethys</fsk>
+</plugin>
 ```
 
 
