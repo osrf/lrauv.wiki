@@ -1,5 +1,5 @@
 1. [Acoustic communications](#acoustic-communications)
-1. []
+1. [The Doppler Velocity Log (DVL) Sensor](#the-doppler-velocity-log-dvl-sensor)
 1. [Running Multiple Vehicles](#running-multiple-vehicles)
 1. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
 1. [Loading Science Data](#loading-science-data)
@@ -51,7 +51,7 @@ Here is a configuration example of the Acustics Comms Plugin:
 </plugin>
 ```
 
-## The Doppler Velocity log (DVL) sensor
+## The Doppler Velocity Log (DVL) Sensor
 
 The Doppler velocity log (DVL) sensor is built as a custom rendering sensor to leverage GPU shaders for speed. By default, this sensor uses an x-forward, y-left, z-up coordinate frame to report all measurements. All acoustic beams' lobes are expected to face downwards. The configuration values that it accepts are the following:
 
