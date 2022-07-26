@@ -3,6 +3,7 @@
 1. [Run missions designed for Ignition integration tests](#run-missions-designed-for-ignition-integration-tests)
 1. [The Acoustics Subsystem](#how-to-send-and-receive-data-packets-on-the-acoustic-subsystem)
 1. [[Performing Range Bearing using a C++ client|Performing-Range-Bearing-using-a-CPP-client]]
+1. [Writing your own environmental acoustic model plugin.](https://github.com/osrf/lrauv/wiki/Writing-an-environmental-comms-model)
 
 ## Test simulation in Ignition standalone (without MBARI integration)
 
