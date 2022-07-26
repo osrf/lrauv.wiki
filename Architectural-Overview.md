@@ -33,7 +33,12 @@ This plugin takes care of the communication with the LRAUV Simulated Vehicle.
 
 ### Science Sensors Systems
 
-System that creates and updates the science sensors that are read from a table.
+System that creates and updates the science sensors that are read from a `csv` file. It leverages on the `LOOKUP_SENSOR` macro to create different sensors. It currently contains:
+
+* A salinity sensor that detects and publishes salinity values in PSU.
+* A sensor that detects temperature, publishes in Celsius.
+* A sensor that detects and publishes chlorophyll values in ug / L.
+* A sensor that detects 3D current velocities in m / s using the following consensus: X: East, Y: North, Z: Up.
 
 #### Lookup Sensor
 
