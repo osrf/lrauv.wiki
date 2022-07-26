@@ -4,9 +4,10 @@ The simulation is structured in the form of Gazebo plugins. Each one of them add
 
 The plugins used here relate to different parts of the simulation system depending on their functionality. Here is a rough classification of them looking at what parts of the simulation they might affect:
 
+
 | LRAUV  | World Environment | User Interface |
 | :--------: | :--------: | :--------: |
-| <img width="100%" src="https://user-images.githubusercontent.com/3855564/180935310-34f19d07-ca13-49fc-91e6-9af60c8e9963.png" alt="Tethys LRAUV"> | <img width="100%" src="https://user-images.githubusercontent.com/3855564/180936540-f2c5f5e9-a225-4aa6-b3aa-b47954147b01.png" alt="Gazebo Sim Water World">  | <img width="45%" src="https://user-images.githubusercontent.com/3855564/180935921-5aff3fb8-0e70-4248-8b67-22625c52330c.png" alt="Tethys Gazebo Sim">  |
+| <img width="100%" src="https://user-images.githubusercontent.com/3855564/180935310-34f19d07-ca13-49fc-91e6-9af60c8e9963.png" alt="Tethys LRAUV"> | <img width="100%" src="https://user-images.githubusercontent.com/3855564/180936540-f2c5f5e9-a225-4aa6-b3aa-b47954147b01.png" alt="Gazebo Sim Water World">  | <img width="60%" src="https://user-images.githubusercontent.com/3855564/180938402-1c07ee3e-96bc-478c-b20c-1ed8f3a8d430.png" alt="Tethys Gazebo Sim">  |
 | Doppler Velocity Log System | Acoustic Comms Plugin  | Control Panel Plugin  |
 | Doppler Velocity Log | Hydrodynamics Plugin | Reference Axis |
 | Range Bearing | World Comm Plugin | Spawn Panel Plugin |
