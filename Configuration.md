@@ -338,8 +338,13 @@ And here is an example:
 Some of the plugins currently existing in Gazebo are relevant to the LRAUV Simulation, here is a list of them with the link to the documentation:
 
 * [Buoyancy Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Buoyancy.html#details).
-* [Magnetometer](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Magnetometer.html).
+* [Buoyancy Engine Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1BuoyancyEnginePlugin.html#details).
+* [Magnetometer](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Magnetometer.html#details).
 * [IMU](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Imu.html#details).
+* [Thruster](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Thruster.html#details).
+* [Lift Drag](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1LiftDrag.html#details).
+* [Deatachable Joint](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1DetachableJoint.html#details) (used for the drop weight).
+* [Linear Battery Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1LinearBatteryPlugin.html#details).
 
 #### Citations
 [1] Fossen, Thor I. "Guidance and control of ocean vehicles." University of Trondheim, Norway, _Printed by John Wiley & Sons, Chichester, England_, ISBN: 0 471 94113 1, Doctors Thesis (1999).
