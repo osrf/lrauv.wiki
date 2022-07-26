@@ -1,21 +1,28 @@
 1. [Acoustic communications](#acoustic-communications)
 1. [The Doppler Velocity Log (DVL) Sensor](#the-doppler-velocity-log-dvl-sensor)
 1. [Hydrodynamics](#hydrodynamics)
+1. [Range Bearing](#range-bearing)
+1. [Science Sensors System](#science-sensors-system)
 1. [Running Multiple Vehicles](#running-multiple-vehicles)
 1. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
-1. [Loading Science Data](#loading-science-data)
-1. [Ignition GUI and GUI Plugins](#ignition-gui-and-gui-plugins)
+1. [Gazebo GUI and GUI Plugins](#gazebo-gui-and-gui-plugins)
+1. [Gazebo plugins](#gazebo-plugins)
 
-The initial configuration of the Gazebo Simulation side happens on the [SDFormat](http://sdformat.org) file that defines the world. SDFormat is an XML format that describes objects and environments for robot simulators, visualization, and control. You can learn more about its Specification, API and other documentation the [SDFormat project website](http://sdformat.org). 
+There are three ways of modifying the configuration of the Gazebo Simulation:
 
-Some configuration can also be done through the ignition transport so please have a look at the [communications API] section for the different options.
+* Through the [SDFormat](http://sdformat.org) XML file that defines the entire system: this is the main and more detailed way of configuring the simulation. SDFormat is an XML format that describes objects and environments for robot simulators, visualization, control and the one used by Gazebo. You can find more about its specification, API and other documentation topics the [SDFormat project website](http://sdformat.org). 
+* Through the [gazebo transport](https://gazebosim.org/libs/transport) layer: some of the configuration can be done through the Gazebo messaging system, using the topics and messages. For details regarding these options please have a look at the [[communications API|API]] and the [[messages|Message-definitions]] section.
+* Through the graphical interface: some of the [[GUI plugins|Architectural-Overview#user-interface]] developed for the LRAUV system offer the user means to modify different configuration aspects through the graphical interface. 
+
+Since the GUI plugins are described in the [[architecture|Architectural-Overview]] section and are self explanatory, and the [[communications API|API]] and the [[messages|Message-definitions]] section explain how to use the gazebo transport means for configuration purposes, here the focus is on the details of [SDFormat](http://sdformat.org) XML file configuration.
 
 The SDFormat file will contain the details of the world to simulate as well as the plugins to load and their specific configuration. In order to load a plugin we only need to use the `<plugin>` tag accordingly. This is an example loading the physics plugin:
+
 ```
-    <plugin
-      filename="ignition-gazebo-physics-system"
-      name="gz::sim::systems::Physics">
-    </plugin>
+<plugin
+  filename="ignition-gazebo-physics-system"
+  name="gz::sim::systems::Physics">
+</plugin>
 ```
 
 You can have a look at some of the world files provided to get familiar to how they are structured [here](https://github.com/osrf/lrauv/tree/main/lrauv_ignition_plugins/worlds).
@@ -105,7 +112,7 @@ The following is an example of the configured DVL:
 
 ## Hydrodynamics
 
-This class provides hydrodynamic behaviour for underwater vehicles. It is based off [Brian Bingham's plugin for VRX](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Hydrodynamics.html) which in turn is based of fossen's equations described in "Guidance and Control of Ocean Vehicles" [1].
+This class provides hydrodynamic behaviour for underwater vehicles. It is based off [Brian Bingham's plugin for VRX](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Hydrodynamics.html) which in turn is based of fossen's equations described in "Guidance and Control of Ocean Vehicles" [1](#citations).
 
 These are the values that can be set via Plugin Parameters:
 
@@ -183,20 +190,47 @@ This is a configuration example:
 </plugin>
 ```
 
+## Science Sensors System
+
+As explained in the [[architecture section|Architectural-Overview#science-sensors-systems]] the science sensor system loads up a `csv` file with data values to feed the different sensors that this plugin offers during simulation. The following option is available through the XML file:
+
+* `<data_path>` Indicates the data path to the `csv` data file that contains the values that are read by the sensors during simulation.
+
+Here is an example of the XMLsection loading this plugin:
+
+```
+<plugin
+  filename="ScienceSensorsSystem"
+  name="tethys::ScienceSensorsSystem">
+  <data_path>data_file.csv</data_path>
+</plugin>
+```
+
+You can find some examples of data files in the [data directory](https://github.com/osrf/lrauv/tree/main/lrauv_ignition_plugins/data) of the lrauv repository. The following fields can be used by indicating their name in the first line of the `csv` file:
+
+```
+elapsed_time_second
+latitude_degree
+longitude_degree
+depth_meter
+sea_water_temperature_degC
+sea_water_salinity_psu
+mass_concentration_of_chlorophyll_in_sea_water_ugram_per_liter
+eastward_sea_water_velocity_meter_per_sec
+northward_sea_water_velocity_meter_per_sec
+```
+
+Alternatively this data can also be loaded through the [[world config GUI plugin|Architectural-Overview#world-config-plugin]].
+
+## 
 
 ## Running Multiple Vehicles
 
-Each instance of `bin/LRAUV` is tied to a single vehicle. In order to work
-with multiple vehicles, multiple instances of `bin/LRAUV` must be spun up.
+Each instance of `bin/LRAUV` is tied to a single vehicle. In order to work with multiple vehicles, multiple instances of `bin/LRAUV` must be spun up.
 
-The first vehicle spun up will be placed at the origin of the world, and
-the latitude / longitude of the world's origin will be set to coincide with it.
-Subsequent vehicles will be spawned at positions relative to the initial one,
-according to their latitude / longitude.
+The first vehicle spun up will be placed at the origin of the world, and the latitude / longitude of the world's origin will be set to coincide with it. Subsequent vehicles will be spawned at positions relative to the initial one, according to their latitude / longitude.
 
-Information about the vehicle is hardcoded on the `lrauv-application` code,
-within the `Config` folder. Here's a recommended setup assuming that you have
-`lrauv-application` cloned under `~/lrauv_ws/src`:
+Information about the vehicle is hardcoded on the `lrauv-application` code, within the `Config` folder. Here's a recommended setup assuming that you have `lrauv-application` cloned under `~/lrauv_ws/src`:
 
 1. Copy the `lrauv-application` folder for each robot to be spawned:
 
@@ -206,8 +240,7 @@ within the `Config` folder. Here's a recommended setup assuming that you have
     ...
     ```
 
-1. Edit the vehicle name (in `Config/vehicle.cfg`) and initial location (in
-   `Config/workSite.cfg`) for each instance. For example:
+1. Edit the vehicle name (in `Config/vehicle.cfg`) and initial location (in `Config/workSite.cfg`) for each instance. For example:
 
     ```diff
     --- lrauv-application/Config/vehicle.cfg        2021-09-27 16:17:09.816305451 -0700
@@ -269,25 +302,9 @@ And with levels:
   <img width="70%" src="https://user-images.githubusercontent.com/5751272/159813230-809d1cad-b3f5-457a-af19-3752bec0710f.gif" alt="Portuguese Ledge levels">
 </p>
 
-## Loading Science data
+## Gazebo GUI and GUI Plugins
 
-Science data can be read from a csv file with the following recognized field
-names in the first line of the file:
-```
-elapsed_time_second
-latitude_degree
-longitude_degree
-depth_meter
-sea_water_temperature_degC
-sea_water_salinity_psu
-mass_concentration_of_chlorophyll_in_sea_water_ugram_per_liter
-eastward_sea_water_velocity_meter_per_sec
-northward_sea_water_velocity_meter_per_sec
-```
-
-## Ignition GUI and GUI Plugins
-
-Ignition window look and GUI Plugins config can be done through the XML file. More information on how to configure the GUI and Ignition GUI plugin can be found [here](https://gazebosim.org/api/gui/6.4/config.html). This is an example for the Control Panel Plugin:
+Ignition window look and GUI Plugins config can be done through the XML file. More information on how to configure the GUI and Gazebo GUI plugin can be found [here](https://gazebosim.org/api/gui/6.4/config.html). This is an example for the Control Panel Plugin:
 
 ```
       <plugin filename="ControlPanelPlugin" name="Tethys Controls">
@@ -316,6 +333,13 @@ And here is an example:
 </plugin>
 ```
 
+## Gazebo plugins
+
+Some of the plugins currently existing in Gazebo are relevant to the LRAUV Simulation, here is a list of them with the link to the documentation:
+
+* [Buoyancy Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Buoyancy.html#details).
+* [Magnetometer](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Magnetometer.html).
+* [IMU](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Imu.html#details).
 
 #### Citations
 [1] Fossen, Thor I. "Guidance and control of ocean vehicles." University of Trondheim, Norway, _Printed by John Wiley & Sons, Chichester, England_, ISBN: 0 471 94113 1, Doctors Thesis (1999).
