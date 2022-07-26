@@ -345,6 +345,7 @@ Some of the plugins currently existing in Gazebo are relevant to the LRAUV Simul
 * [Lift Drag](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1LiftDrag.html#details).
 * [Deatachable Joint](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1DetachableJoint.html#details) (used for the drop weight).
 * [Linear Battery Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1LinearBatteryPlugin.html#details).
+* [Joint Position Controller](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1JointPositionController.html#details) (used for fins and battery).
 
 #### Citations
 [1] Fossen, Thor I. "Guidance and control of ocean vehicles." University of Trondheim, Norway, _Printed by John Wiley & Sons, Chichester, England_, ISBN: 0 471 94113 1, Doctors Thesis (1999).
