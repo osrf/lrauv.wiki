@@ -3,7 +3,7 @@
 ***
 [[Installation]]
 
-[[Examples and tutorials]]
+[[Examples and Tutorials]]
 
 [[Configuration]]
 
