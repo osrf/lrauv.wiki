@@ -1,6 +1,6 @@
+These are the definitions of the messages used for the communication with the LRAUV through topics or services, please have a look at the [[API]] for more details on that. It uses the [Gazebo Messages](https://gazebosim.org/libs/msgs) library, so please refer to the documentation  for more details on the message passing system.
 
-
-Messages package delcaration: **lrauv_ignition_plugins.msgs**
+## lrauv_ignition_plugins.msgs
 
 ### DVLBeamState
 
