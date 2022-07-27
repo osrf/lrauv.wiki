@@ -29,22 +29,21 @@
 | [Thruster](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Thruster.html#details) |`/model/tethys/joint/propeller_joint/force` | [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html) | If `<use_angvel_cmd>` is set to true it publishes force in Newtons instead to `/model/{ns}/joint/{joint_name}/force`. |
 | [IMU](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Imu.html#details) |`/tethys/ahrs/imu`| [gz::msgs::IMU](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1IMUSensor.html) | Topic to publish IMU vertical position, angular velocity and lienar acceleration readings.|
 | [Magnetometer](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Magnetometer.html#details) |`/tethys/ahrs/magnetometer`| [gz::msgs::Magnetometer](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Magnetometer.html) | Topic to report the magnetic field in its current location. |
-| [[Thethys Comm Plugin|Architectural-Overview#tethys-comm-plugin]] |`/tethys/command_topic`| lrauv_ignition_plugins.msgs.LRAUVCommand | Topic on which robot commands are received. |
-| [NavSat](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1NavSat.html#details) |`/tethys/navsat`|  
-Topic where NavSat reports position and velocity in spherical coordinates (latitude / longitude). Defined by `<topic>`. |
-| [[Range Bearing Plugin|Architectural-Overview#range-bearing]] | `/tethys/range_bearing/requests` | rauv_ignition_plugins::msgs::LRAUVRangeBearingRequest | Topic where the plugin listens for range bearing requests. |
-| [[Range Bearing Plugin|Architectural-Overview#range-bearing]] | `/tethys/range_bearing/responses` | lrauv_ignition_plugins::msgs::LRAUVRangeBearingResponse | Topic where the range bearing responses are published.|
-| [[Thethys Comm Plugin|Architectural-Overview#tethys-comm-plugin]] |`/tethys/state_topic`| lrauv_ignition_plugins.msgs.LRAUVState | Topic on which robot state is published. |
-| |`/world/buoyant_tethys/clock`||
-| |`/world/buoyant_tethys/dynamic_pose/info`||
-||`/world/buoyant_tethys/pose/info`||
-||`/world/buoyant_tethys/scene/deletion`||
-||`/world/buoyant_tethys/scene/info`||
-||`/world/buoyant_tethys/state`||
-||`/world/buoyant_tethys/stats`||
+| [[Thethys Comm Plugin\|Architectural-Overview#tethys-comm-plugin]] |`/tethys/command_topic`| lrauv_ignition_plugins.msgs.LRAUVCommand | Topic on which robot commands are received. |
+| [NavSat](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1NavSat.html#details) |`/tethys/navsat`| [gz::msgs::NavSat](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1NavSat.html) | Topic where NavSat reports position and velocity in spherical coordinates (latitude / longitude). Defined by `<topic>`. |
+| [[Range Bearing Plugin\|Architectural-Overview#range-bearing]] | `/tethys/range_bearing/requests` | rauv_ignition_plugins::msgs::LRAUVRangeBearingRequest | Topic where the plugin listens for range bearing requests. |
+| [[Range Bearing Plugin\|Architectural-Overview#range-bearing]] | `/tethys/range_bearing/responses` | lrauv_ignition_plugins::msgs::LRAUVRangeBearingResponse | Topic where the range bearing responses are published.|
+| [[Thethys Comm Plugin\|Architectural-Overview#tethys-comm-plugin]] |`/tethys/state_topic`| lrauv_ignition_plugins.msgs.LRAUVState | Topic on which robot state is published. |
+| [Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html) |`/world/buoyant_tethys/dynamic_pose/info`| [gz::msgs::Pose_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Pose__V.html) |  Dynamic pose publisher, for non-static model poses. |
+|[Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html) |`/world/buoyant_tethys/pose/info`| [gz::msgs::Pose_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Pose__V.html) | Pose publisher. |
+|[Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html) |`/world/buoyant_tethys/scene/deletion`| [gz::msgs::UInt32_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1UInt32__V.html) | Topic used by the scene broadcaster to request entities to be removed.
+|[Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html) |`/world/buoyant_tethys/state`| [gz::msgs::SerializedSetpMap](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1SerializedStepMap.html) | Topic where state is published |
 | [[World Config Plugin\|Architectural-Overview#world-config-plugin]] |`/world/science_sensor/environment_data_path`| [gz::msgs::StringMsg](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1StringMsg.html) | This plugin will publish the data file path here when loaded through the GUI. |
-| Gazebo |`/clock`| gz.msgs.Clock | Publishes Gazebo simulation time.|
-| Gazebo |`/stats`| gz.msgs.WorldStatistics | Provides statistics about the world, such as the time elapsed and the paused state. |
+|[Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html) |`/world/buoyant_tethys/scene/info`| [gz::msgs::Scene](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Scene.html) | Topic where scene are published. |
+| [Gazebo Server](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1Server.html) |`/world/buoyant_tethys/clock`| [gz::msgs::Clock](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Clock.html) | Server world clock.|
+|[Gazebo Server](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1Server.html) |`/world/buoyant_tethys/stats`| [gz::msgs::WolrdStatistics](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1WorldStatistics.html) | Provides statistics about the world, such as the time elapsed and the paused state.|
+| [Gazebo Simulation Runner]() |`/clock`| gz.msgs.Clock | Publishes Gazebo simulation time.|
+| [Gazebo Simulation Runner]() |`/stats`| gz.msgs.WorldStatistics | Provides statistics about the simulation, such as the time elapsed and the paused state. |
 
 ## Services
 
