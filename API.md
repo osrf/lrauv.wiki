@@ -1,6 +1,4 @@
-
-
-
+The communication with the LRAUV is done using [Gazebo transport](https://gazebosim.org/libs/transport). It provides message passing, services, and data logging. It can use either topics or services. To have a look at what are the main ones that will be used in an LRAUV simulation here is a snapshot of the common ones when running something like `gz sim buoyant_tethys.sdf`.
 
 ## Topics
 
@@ -47,64 +45,16 @@
 
 ## Services
 
-| Plugin/Entity responsible | Service | Message | Usage |
-| ----------- | ----------- | ----------- | ----------- | 
+Most of the services that appear when running `gz sim buoyant_tethys.sdf` belong to gazebo plugins so please refer to the [official Gazebo documentation] for more info. The services more closely related to LRAUV are:
 
-/chloropyll
-/temperature
-/salinity
-
-
-/gazebo/resource_paths/add
-/gazebo/resource_paths/get
-/gazebo/resource_paths/resolve
-/gazebo/worlds
-/gui/camera/view_control
-/gui/follow
-/gui/follow/offset
-/gui/move_to
-/gui/move_to/pose
-/gui/view/collisions
-/gui/view/com
-/gui/view/frames
-/gui/view/inertia
-/gui/view/joints
-/gui/view/transparent
-/gui/view/wireframes
-/marker
-/marker/list
-/marker_array
-/model/tethys/battery/linear_battery/recharge/start
-/model/tethys/battery/linear_battery/recharge/stop
-/model/tethys/chlorophyll/set_rate
-/model/tethys/current/set_rate
-/model/tethys/salinity/set_rate
-/model/tethys/temperature/set_rate
-
-/science_data
-/server_control
-
-/tethys/ahrs/imu/set_rate
-/tethys/ahrs/magnetometer/set_rate
-/world/buoyant_tethys/control
-/world/buoyant_tethys/control/state
-/world/buoyant_tethys/create
-/world/buoyant_tethys/create_multiple
-/world/buoyant_tethys/disable_collision
-/world/buoyant_tethys/enable_collision
-/world/buoyant_tethys/generate_world_sdf
-/world/buoyant_tethys/gui/info
-/world/buoyant_tethys/level/set_performer
-/world/buoyant_tethys/light_config
-/world/buoyant_tethys/playback/control
-/world/buoyant_tethys/remove
-/world/buoyant_tethys/scene/graph
-/world/buoyant_tethys/scene/info
-/world/buoyant_tethys/set_physics
-/world/buoyant_tethys/set_pose
-/world/buoyant_tethys/set_pose_vector
-/world/buoyant_tethys/set_spherical_coordinates
-/world/buoyant_tethys/state
-/world/buoyant_tethys/state_async
-/world/buoyant_tethys/visual_config
-/world/buoyant_tethys/wheel_slip
+| Plugin/Entity responsible | Service | Message to recieve | Message sent | Usage |
+| ----------- | ----------- | ----------- | ----------- | ----------- | 
+| [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/model/tethys/chlorophyll/set_rate` | [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html) | [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html) | Sets the rate for the chlorophyll sensor. |
+| [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/model/tethys/current/set_rate` | [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html) | [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html) | Sets the rate for the current sensor. |
+| [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/model/tethys/salinity/set_rate` | [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html) | [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html) | Sets the rate for the salinity sensor. |
+| [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/model/tethys/temperature/set_rate` | [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html) | [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html) | Sets the rate for the temperature sensor. |
+| [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/science_data` | [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html)| [gz::msgs::PointCloudPacked](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1PointCloudPacked.html) | Service to request the science data point cloud.|
+| [Linear Battery Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1LinearBatteryPlugin.html#details) | `/model/tethys/battery/linear_battery/recharge/start` | [gz::msgs::Boolean](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Boolean.html) | [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html)| Start recharging battery. |
+| [Linear Battery Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1LinearBatteryPlugin.html#details) | `/model/tethys/battery/linear_battery/recharge/stop` | [gz::msgs::Boolean](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Boolean.html) | [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html)| Stop recharging battery. |
+| [IMU](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Imu.html#details) |`/tethys/ahrs/imu/set_rate`| [gz::msgs::IMU](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1IMUSensor.html) | [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| Set IMU sensor rate. |
+| [Magnetometer](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Magnetometer.html#details) |`/tethys/ahrs/magnetometer/set_rate`|[gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html) | Set magnetometer sensor rate. 
