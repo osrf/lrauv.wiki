@@ -6,38 +6,35 @@
 
 | Plugin/Entity responsible | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | ----------- | 
-| [[Acoustic Comms Plugin\|Architectural-Overview#acoustic-comms-pugin]] | `/comms/internal` | | Default topic on which to send and listen for internal packets. A prefix can be set through conifiguration.|
+| [[Acoustic Comms Plugin\|Architectural-Overview#acoustic-comms-pugin]] | `/comms/internal` | lrauv_ignition_plugins::msgs::LRAUVInternalComms | Default topic on which to send and listen for internal packets. A prefix can be set through conifiguration.|
 | [[Acoustic Comms Plugin\|Architectural-Overview#acoustic-comms-pugin]]  | `/comms/external/<address>/rx` | lrauv_ignition_plugins.msgs.LRAUVAcousticMessage |Topic on which this plugin will publish received messages. |
 | [[Acoustic Comms Plugin\|Architectural-Overview#acoustic-comms-pugin]]  | `/comms/external/<address>/tx` | lrauv_ignition_plugins.msgs.LRAUVAcousticMessage |This is where the plugin receives the data. |
 | [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/chlorophyll` | [gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for chlorophyll based on data loaded through `csv`. |
 | [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/temperature` | [gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for temperature based on data loaded through `csv`. |
 | [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/salinity` | [gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for salinity based on data loaded through `csv`. |
 | [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/current` | [gz::msgs::Vector3d](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Vector3d.html) | Sensor readings for current based on data loaded through `csv`. |
+| [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] |`/science_data`| [gz::msgs::PointCloudPacked](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1PointCloudPacked.html) | Topic to publish the science data point cloud.|
 | [Linear Battery Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1LinearBatteryPlugin.html#details) |`/model/tethys/battery/linear_battery/state`| [gz::msgs.BatteryState](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1BatteryState.html) | State of the linear battery. This plugin may publish other topics if enabled through the SDF configuration. |
-|[Buoyancy Engine](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1BuoyancyEnginePlugin.html#details) |`/model/tethys/buoyancy_engine`|[ignition::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| Subscribes to this topic. This is the set point for the engine. Defaults to /buoyancy_engine if no `<namespace>` was defined. |
-| [Buoyancy Engine](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1BuoyancyEnginePlugin.html#details) |`/model/tethys/buoyancy_engine/current_volume`|[ignition::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| Publishes the current volume. Defaults to /buoyancy_engine if no `<namespace>` was defined. |
+|[Buoyancy Engine](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1BuoyancyEnginePlugin.html#details) |`/model/tethys/buoyancy_engine`|[gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| Subscribes to this topic. This is the set point for the engine. Defaults to /buoyancy_engine if no `<namespace>` was defined. |
+| [Buoyancy Engine](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1BuoyancyEnginePlugin.html#details) |`/model/tethys/buoyancy_engine/current_volume`|[gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| Publishes the current volume. Defaults to /buoyancy_engine if no `<namespace>` was defined. |
 | [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] |`/model/tethys/chlorophyll`|[gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for chlorophyll based on data loaded through `csv`. |
 |[[Science Sensors System\|Architectural-Overview#science-sensors-systems]] |`/model/tethys/current`|[gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for temperature based on data loaded through `csv`. |
 |[[Science Sensors System\|Architectural-Overview#science-sensors-systems]] |`/model/tethys/salinity`| [gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for salinity based on data loaded through `csv`. |
 |[[Science Sensors System\|Architectural-Overview#science-sensors-systems]] |`/model/tethys/temperature`|[gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for temperature based on data loaded through `csv`. |
 | [Deatachable Joint](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1DetachableJoint.html#details) |`/model/tethys/drop_weight`| [gz::msgs::Empty](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Empty.html)| Listens on this topic for deattaching connections. Topic defined through `<topic>`. |
-
-||`/model/tethys/joint/battery_joint/0/cmd_pos`||
-||`/model/tethys/joint/horizontal_fins_joint/0/cmd_pos`||
-||`/model/tethys/joint/propeller_joint/cmd_vel`||
-||`/model/tethys/joint/propeller_joint/force`||
-||`/model/tethys/joint/vertical_fins_joint/0/cmd_pos`||
-
-||`/science_data`||
-
-||`/tethys/ahrs/imu`||
-
-||`/tethys/ahrs/magnetometer`||
-
-||`/tethys/command_topic`||
-||`/tethys/navsat`||
-||`/tethys/range_bearing/responses`||
-||`/tethys/state_topic`||
+| [Joint Position Controller](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1JointPositionController.html#details) |`/model/tethys/joint/battery_joint/0/cmd_pos`| [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| Joint position controller for the battery joint, defaults to "/model/<model_name>/joint/<joint_name>/<joint_index>/cmd_pos" if no `<topic>` is provided. |
+| [Joint Position Controller](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1JointPositionController.html#details)  |`/model/tethys/joint/horizontal_fins_joint/0/cmd_pos`| [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| Joint position controller for the horizontal fins joint, defaults to "/model/<model_name>/joint/<joint_name>/<joint_index>/cmd_pos" if no `<topic>` is provided. |
+| [Joint Position Controller](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1JointPositionController.html#details)  |`/model/tethys/joint/vertical_fins_joint/0/cmd_pos`| [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html)| Joint position controller for the vertical fins joint, defaults to "/model/<model_name>/joint/<joint_name>/<joint_index>/cmd_pos" if no `<topic>` is provided. |
+| [Thruster](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Thruster.html#details) |`/model/tethys/joint/propeller_joint/cmd_vel`| [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html) | Topic to receive joint velocity commands. The plugin will listen on the topic `/model/{namespace}/joint/{joint_name}/cmd_thrust`or `/model/{namespace}/joint/{joint_name}/cmd_vel` depending on the mode of operation (see `<velocity_control>`). |
+| [Thruster](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Thruster.html#details) |`/model/tethys/joint/propeller_joint/force` | [gz::msgs::Double](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Double.html) | If `<use_angvel_cmd>` is set to true it publishes force in Newtons instead to `/model/{ns}/joint/{joint_name}/force`. |
+| [IMU](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Imu.html#details) |`/tethys/ahrs/imu`| [gz::msgs::IMU](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1IMUSensor.html) | Topic to publish IMU vertical position, angular velocity and lienar acceleration readings.|
+| [Magnetometer](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1Magnetometer.html#details) |`/tethys/ahrs/magnetometer`| [gz::msgs::Magnetometer](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Magnetometer.html) | Topic to report the magnetic field in its current location. |
+| [[Thethys Comm Plugin|Architectural-Overview#tethys-comm-plugin]] |`/tethys/command_topic`| lrauv_ignition_plugins.msgs.LRAUVCommand | Topic on which robot commands are received. |
+| [NavSat](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1NavSat.html#details) |`/tethys/navsat`|  
+Topic where NavSat reports position and velocity in spherical coordinates (latitude / longitude). Defined by `<topic>`. |
+| [[Range Bearing Plugin|Architectural-Overview#range-bearing]] | `/tethys/range_bearing/requests` | rauv_ignition_plugins::msgs::LRAUVRangeBearingRequest | Topic where the plugin listens for range bearing requests. |
+| [[Range Bearing Plugin|Architectural-Overview#range-bearing]] | `/tethys/range_bearing/responses` | lrauv_ignition_plugins::msgs::LRAUVRangeBearingResponse | Topic where the range bearing responses are published.|
+| [[Thethys Comm Plugin|Architectural-Overview#tethys-comm-plugin]] |`/tethys/state_topic`| lrauv_ignition_plugins.msgs.LRAUVState | Topic on which robot state is published. |
 | |`/world/buoyant_tethys/clock`||
 | |`/world/buoyant_tethys/dynamic_pose/info`||
 ||`/world/buoyant_tethys/pose/info`||
@@ -45,7 +42,7 @@
 ||`/world/buoyant_tethys/scene/info`||
 ||`/world/buoyant_tethys/state`||
 ||`/world/buoyant_tethys/stats`||
-||`/world/science_sensor/environment_data_path`||
+| [[World Config Plugin\|Architectural-Overview#world-config-plugin]] |`/world/science_sensor/environment_data_path`| [gz::msgs::StringMsg](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1StringMsg.html) | This plugin will publish the data file path here when loaded through the GUI. |
 | Gazebo |`/clock`| gz.msgs.Clock | Publishes Gazebo simulation time.|
 | Gazebo |`/stats`| gz.msgs.WorldStatistics | Provides statistics about the world, such as the time elapsed and the paused state. |
 
