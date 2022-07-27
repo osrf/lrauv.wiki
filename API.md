@@ -41,13 +41,20 @@
 | [[World Config Plugin\|Architectural-Overview#world-config-plugin]] |`/world/science_sensor/environment_data_path`| [gz::msgs::StringMsg](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1StringMsg.html) | This plugin will publish the data file path here when loaded through the GUI. |
 |[Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html) |`/world/buoyant_tethys/scene/info`| [gz::msgs::Scene](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Scene.html) | Topic where scene are published. |
 | [Gazebo Server](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1Server.html) |`/world/buoyant_tethys/clock`| [gz::msgs::Clock](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Clock.html) | Server world clock.|
-|[Gazebo Server](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1Server.html) |`/world/buoyant_tethys/stats`| [gz::msgs::WolrdStatistics](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1WorldStatistics.html) | Provides statistics about the world, such as the time elapsed and the paused state.|
-| [Gazebo Simulation Runner]() |`/clock`| gz.msgs.Clock | Publishes Gazebo simulation time.|
-| [Gazebo Simulation Runner]() |`/stats`| gz.msgs.WorldStatistics | Provides statistics about the simulation, such as the time elapsed and the paused state. |
+|[Gazebo Server](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1Server.html) |`/world/buoyant_tethys/stats`| [gz::msgs::Clock](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Clock.html) | Provides statistics about the world, such as the time elapsed and the paused state.|
+| [Gazebo Simulation Runner]() |`/clock`| [gz::msgs::Clock](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Clock.html) | Publishes Gazebo simulation time.|
+| [Gazebo Simulation Runner]() |`/stats`| [gz::msgs::Clock](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Clock.html) | Provides statistics about the simulation, such as the time elapsed and the paused state. |
 
 ## Services
 
+| Plugin/Entity responsible | Service | Message | Usage |
+| ----------- | ----------- | ----------- | ----------- | 
+
 /chloropyll
+/temperature
+/salinity
+
+
 /gazebo/resource_paths/add
 /gazebo/resource_paths/get
 /gazebo/resource_paths/resolve
@@ -73,10 +80,10 @@
 /model/tethys/current/set_rate
 /model/tethys/salinity/set_rate
 /model/tethys/temperature/set_rate
-/salinity
+
 /science_data
 /server_control
-/temperature
+
 /tethys/ahrs/imu/set_rate
 /tethys/ahrs/magnetometer/set_rate
 /world/buoyant_tethys/control
