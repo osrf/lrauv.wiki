@@ -2,11 +2,17 @@ The communication with the LRAUV is done using [Gazebo transport](https://gazebo
 
 ## Topics
 
-| Plugin/Entity responsible | Topic | Message | Usage |
-| ----------- | ----------- | ----------- | ----------- | 
-| [[Acoustic Comms Plugin\|Architectural-Overview#acoustic-comms-pugin]] | `/comms/internal` | [lrauv_ignition_plugins::msgs:: LRAUVInternalComms](Message-definitions#lrauvinternalcomms) | Default topic on which to send and listen for internal packets. A prefix can be set through conifiguration.|
-| [[Acoustic Comms Plugin\|Architectural-Overview#acoustic-comms-pugin]]  | `/comms/external/<address>/rx` | [lrauv_ignition_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |Topic on which this plugin will publish received messages. |
-| [[Acoustic Comms Plugin\|Architectural-Overview#acoustic-comms-pugin]]  | `/comms/external/<address>/tx` | [lrauv_ignition_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |This is where the plugin receives the data. |
+Here are the topics clasified by the Plugin or Entity responsible of them.
+
+### [[Acoustic Comms Plugin\|Architectural-Overview#acoustic-comms-pugin]]
+
+| Topic | Message | Usage |
+| ----------- | ----------- | ----------- | 
+| `/comms/internal` | [lrauv_ignition_plugins::msgs:: LRAUVInternalComms](Message-definitions#lrauvinternalcomms) | Default topic on which to send and listen for internal packets. A prefix can be set through conifiguration.|
+| `/comms/external/<address>/rx` | [lrauv_ignition_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |Topic on which this plugin will publish received messages. |
+| `/comms/external/<address>/tx` | [lrauv_ignition_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |This is where the plugin receives the data. |
+
+
 | [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/chlorophyll` | [gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for chlorophyll based on data loaded through `csv`. |
 | [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/temperature` | [gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for temperature based on data loaded through `csv`. |
 | [[Science Sensors System\|Architectural-Overview#science-sensors-systems]] | `/salinity` | [gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for salinity based on data loaded through `csv`. |
