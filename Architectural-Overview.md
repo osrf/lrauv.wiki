@@ -2,6 +2,14 @@ The LRAUV Simulation runs in Gazebo. Gazebo is a set development libraries and c
 
 The simulation is structured in the form of Gazebo plugins. Each one of them add different functionalities to the Gazebo simulation. Please, have a look at the [Gazebo documentation](https://gazebosim.org/docs) if you want to learn how Gazebo plugins work.
 
+## Overall Architecture
+
+<p align="center">
+  <img width="60%" src="https://user-images.githubusercontent.com/3855564/182143785-038e9cc6-dfd1-4938-9ce2-54a2179e565f.png" alt="LRUAV Control Feedback Architecture">
+</p>
+
+## Plugins Details
+
 The plugins used here relate to different parts of the simulation system depending on their functionality. Here is a rough classification of them looking at what parts of the simulation they might affect:
 
 
