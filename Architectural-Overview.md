@@ -8,6 +8,10 @@ The simulation is structured in the form of Gazebo plugins. Each one of them add
   <img width="60%" src="https://user-images.githubusercontent.com/3855564/182143785-038e9cc6-dfd1-4938-9ce2-54a2179e565f.png" alt="LRUAV Control Feedback Architecture">
 </p>
 
+<p align="center">
+  <img width="80%" src="https://user-images.githubusercontent.com/3855564/182153154-547ba2d9-339d-4196-bdf9-f7475396fa21.png" alt="LRUAV Send Command Architecture">
+</p>
+
 ## Plugins Details
 
 The plugins used here relate to different parts of the simulation system depending on their functionality. Here is a rough classification of them looking at what parts of the simulation they might affect:
