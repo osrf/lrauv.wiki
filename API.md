@@ -78,6 +78,7 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | 
 |`/tethys/command_topic`| [lrauv_ignition_plugins::msgs:: LRAUVCommand](Message-definitions#lrauvcommand) | Topic on which robot commands are received. |
+|`/tethys/state_topic`| [lrauv_ignition_plugins::msgs:: LRAUVState](Message-definitions#lrauvstate) | Topic on which robot state is published. |
 
 ### [NavSat](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1NavSat.html#details)
 
@@ -91,7 +92,6 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 | ----------- | ----------- | ----------- | 
 | `/tethys/range_bearing/requests` | [rauv_ignition_plugins::msgs:: LRAUVRangeBearingRequest](Message-definitions#lrauvrangebearingrequest) | Topic where the plugin listens for range bearing requests. |
 | `/tethys/range_bearing/responses` | [lrauv_ignition_plugins::msgs:: LRAUVRangeBearingResponse](#lrauvrangebearingresponse) | Topic where the range bearing responses are published.|
-|`/tethys/state_topic`| [lrauv_ignition_plugins::msgs:: LRAUVState](Message-definitions#lrauvstate) | Topic on which robot state is published. |
 
 ### [Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html)
 
