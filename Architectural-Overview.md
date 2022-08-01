@@ -9,7 +9,7 @@ The simulation is structured in the form of Gazebo plugins. Each one of them add
 </p>
 
 <p align="center">
-  <img width="90%" src="https://user-images.githubusercontent.com/3855564/182153154-547ba2d9-339d-4196-bdf9-f7475396fa21.png" alt="LRUAV Send Command Architecture">
+  <img width="100%" src="https://user-images.githubusercontent.com/3855564/182153154-547ba2d9-339d-4196-bdf9-f7475396fa21.png" alt="LRUAV Send Command Architecture">
 </p>
 
 ## Plugins Details
