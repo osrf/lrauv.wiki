@@ -145,7 +145,7 @@ Unfortunately, the floating text doesn't work on Ogre2 yet, so to see it, you ne
 
 To learn more about how to set up the reference axis plugin:
 
-*[[Reference Axis Plugin Configuration|Configuration#reference-axis]]
+* [[Reference Axis Plugin Configuration|Configuration#reference-axis]]
 
 ### Control Panel Plugin
 
