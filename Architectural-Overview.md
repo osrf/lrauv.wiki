@@ -87,6 +87,7 @@ To learn more about how to use the Science Sensor System:
 * [[Science Sensor System Configuration|Configuration#science-sensors-system]]
 * [[Science Sensor System Topics (API)|API#science-sensors-system]]
 * [[Science Sensor System Services (API)|API#science-sensors-system-1]]
+* [[Generate and Load new Science Data|How-to-generate-new-science-data%3F]]
 
 #### Lookup Sensor
 
