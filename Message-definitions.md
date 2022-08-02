@@ -43,7 +43,7 @@ These are the definitions of the messages used for the communication with the LR
 | header | [gz.msgs.Header](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Header.html)|| Message header. |
 | type | `DVLType` | | Type of DVL. Possible values: DVL_TYPE_UNSPECIFIED, DVL_TYPE_PISTON or DVL_TYPE_PHASED_ARRAY. |
 | target | [DVLTrackingTarget](#dvltrackingtarget)| | Locked on target. |
-| velocity | [DVLKinematicEstimate](#dvlkinematicestimate) | Estimated velocity. |
+| velocity | [DVLKinematicEstimate](#dvlkinematicestimate) | | Estimated velocity. |
 | beams | `repeated` [DVLBeamState](#dvlbeamstate) | |Tracking beams' state. |
 | status | `int32` | | Vendor-specific status (e.g. bitmask, error code)|
 
