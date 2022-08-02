@@ -3,6 +3,7 @@
 1. [Hydrodynamics](#hydrodynamics)
 1. [Range Bearing](#range-bearing)
 1. [Science Sensors System](#science-sensors-system)
+1. [Tethys Comm Plugin](#tethys-comm-plugin)
 1. [Running Multiple Vehicles](#running-multiple-vehicles)
 1. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
 1. [Gazebo GUI and GUI Plugins](#gazebo-gui-and-gui-plugins)
@@ -222,7 +223,7 @@ northward_sea_water_velocity_meter_per_sec
 
 Alternatively this data can also be loaded through the [[world config GUI plugin|Architectural-Overview#world-config-plugin]].
 
-## 
+## Tethys Comm Plugin
 
 ## Running Multiple Vehicles
 
