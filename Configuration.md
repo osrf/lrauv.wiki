@@ -246,7 +246,7 @@ These are the parameters that can be used to configure the Tethys Comm plugin:
 </plugin>
 ```
 
-### World Comm Plugin
+## World Comm Plugin
 
 These are the parameters that can be used to configure the World Comm Plugin:
 
