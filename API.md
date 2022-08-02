@@ -12,7 +12,7 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 | `/comms/external/<address>/rx` | [lrauv_ignition_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |Topic on which this plugin will publish received messages. |
 | `/comms/external/<address>/tx` | [lrauv_ignition_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |This is where the plugin receives the data. |
 
-### [[Science Sensors System\|Architectural-Overview#science-sensors-systems]]
+### [[Science Sensors System\|Architectural-Overview#science-sensors-system]]
 
 | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | 
@@ -122,7 +122,7 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 
 Most of the services that appear when running `gz sim buoyant_tethys.sdf` belong to gazebo plugins so please refer to the [official Gazebo documentation] for more info. The services more closely related to LRAUV, clasified by their plugin or entity responsible are:
 
-### [[Science Sensors System\|Architectural-Overview#science-sensors-systems]]
+### [[Science Sensors System\|Architectural-Overview#science-sensors-system]]
 
 | Message to receive | Message sent | Usage |
 | ----------- | ----------- | ----------- | 
