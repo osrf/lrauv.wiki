@@ -46,7 +46,9 @@ This is an overview of the processing of commands by the Tethys Comm Plugin and 
   <img width="90%" src="https://user-images.githubusercontent.com/3855564/182349051-56e959a1-66c1-4e4f-b478-365d0184e354.png" alt="LRUAV Send Command Architecture">
 </p>
 
-For more information on how to use this plugin please visit: [[Tethys Comm Plugin Configuration|Configuration#tethys-comm-plugin]], [[Tethys Comm Plugin API|API#thethys-comm-plugin]].
+To learn more about how to use the Tethys Comm Plugin:
+* [[Tethys Comm Plugin Configuration|Configuration#tethys-comm-plugin]]
+* [[Tethys Comm Plugin API|API#thethys-comm-plugin]]
 
 ### Doppler Velocity Log System
 
@@ -60,15 +62,18 @@ Doppler Velocity Log (DVL) sensor, built as a custom rendering sensor to leverag
   <img width="60%" src="https://user-images.githubusercontent.com/3855564/180211382-f4137efb-1381-419b-a3ff-0bd1c6fc42b4.gif" alt="Doppler Velocity Log Sensor">
 </p>
 
-For more information on how to use this plugin please visit: [[Doppler Velocity Log (DVL) Sensor Configuration|Configuration#the-doppler-velocity-log-dvl-sensor]].
+To learn more about how to use the Doppler Velocity Log (DVL) Sensor:
+* [[Doppler Velocity Log (DVL) Sensor Configuration|Configuration#the-doppler-velocity-log-dvl-sensor]].
 
 ### Range Bearing
 
 This plugin simulates a two way ranging protocol over an acoustic network including the delays in the system.
 
-If you want to know how to configure this plugin please visit the [[Range Bearing configuration section|Configuration#range-bearing]] and [[check here|API#range-bearing-plugin]] to learn about the API it offers.
+To learn more about how to use the Range Bearing plugin:
+* [[Range Bearing configuration section|Configuration#range-bearing]]
+* [[Range Bearing API|API#range-bearing-plugin]]
 
-### Science Sensors Systems
+### Science Sensors System
 
 System that creates and updates the science sensors that are read from a `csv` file. It leverages on the `LOOKUP_SENSOR` macro to create different sensors. It currently contains:
 
@@ -77,25 +82,43 @@ System that creates and updates the science sensors that are read from a `csv` f
 * A sensor that detects and publishes chlorophyll values in ug / L.
 * A sensor that detects 3D current velocities in m / s using the following consensus: X: East, Y: North, Z: Up.
 
+To learn more about how to use the Science Sensor System:
+
+* [[Science Sensor System Configuration|Configuration#science-sensors-system]]
+* [[Science Sensor System Topics (API)|API#science-sensors-system]]
+* [[Science Sensor System Services (API)|API#science-sensors-system-1]]
+
 #### Lookup Sensor
 
 Generic macro for sensors that look up a value in a table. It is currently used by the Science Sensors System to generate the sensors that are feed from a `csv` file.
 
 ## World Environment
 
-These are plugins that help simulate parts of the environment where the robot moves. 
+These are plugins that help simulate parts of the environment where the robot moves.
 
-### Acoustic Comms Pugin
+### Acoustic Comms Plugin
 
 This plugin helps simulate an acoustics based communication channel.
 
+To learn more about how to use the Acoustic Comms Plugin:
+* [[Acoustic Comms Plugin Configuration|Configuration#acoustic-communications]]
+* [[Acoustic Comms API|API#acoustic-comms-plugin]]
+* [[Example on how to send and receive packets using the acoustic subsystem|Examples-and-tutorials#how-to-send-and-receive-data-packets-on-the-acoustic-subsystem]]
+
 ### Hydrodynamics Plugin
 
-This plugin provides hydrodynamic behaviour for underwater vehicles.
+This plugin provides hydrodynamic behavior for underwater vehicles.
+
+To learn more about how to use the hydrodynamics plugin:
+* [[Hydrodynamics Plugin Configuration | https://github.com/osrf/lrauv/wiki/Configuration#hydrodynamics]]
 
 ### World Comm Plugin
 
-This plugin allows the controller to spawn vehicles into simulation. I listens to `LRAUVInit` messages from the controller to spawn the vehicles.
+This plugin allows the controller to spawn vehicles into simulation. I listens to [[LRAUVInit messages|Message-definitions#lrauvinit]] from the controller to spawn the vehicles.
+
+To learn more about how to use the World Comm Plugin:
+* [[World Comm Plugin Configuration|Configuration#world-comm-plugin]]
+* [[World Comm Plugin API|https://github.com/osrf/lrauv/wiki/API#world-comm-plugin]]
 
 ### Time Analysis Plugin
 
