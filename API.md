@@ -25,6 +25,7 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 |`/model/tethys/current`|[gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for temperature based on data loaded through `csv`. |
 |`/model/tethys/salinity`| [gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for salinity based on data loaded through `csv`. |
 |`/model/tethys/temperature`|[gz::msgs::Float_V](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1Float__V.html) | Sensor readings for temperature based on data loaded through `csv`. |
+| `/world/science_sensor/environment_data_path` | [gz::msgs::StringMsg](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1StringMsg.html) | Subscribes to this topic for updates on new environment data files.|
 
 
 ### [Linear Battery Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1LinearBatteryPlugin.html#details)
