@@ -4,6 +4,7 @@
 1. [Range Bearing](#range-bearing)
 1. [Science Sensors System](#science-sensors-system)
 1. [Tethys Comm Plugin](#tethys-comm-plugin)
+1. [World Comm Plugin](#world-comm-plugin)
 1. [Running Multiple Vehicles](#running-multiple-vehicles)
 1. [Improve Performance on Large Environments: Enable Levels](#improve-performance-on-large-environments-enable-levels)
 1. [Gazebo GUI and GUI Plugins](#gazebo-gui-and-gui-plugins)
@@ -245,6 +246,20 @@ These are the parameters that can be used to configure the Tethys Comm plugin:
 </plugin>
 ```
 
+### World Comm Plugin
+
+These are the parameters that can be used to configure the World Comm Plugin:
+
+* `<init_topic>` - Topic on which it will listen to for [[LRAUVInit messages|Message-definitions#lrauvinit]] to spawn new vehicles. Defaults to `lrauv/init`.
+
+This an example loading the World Comm Plugin:
+```
+<plugin
+  filename="WorldCommPlugin"
+  name="tethys::WorldCommPlugin">
+  <init_topic>/lrauv/init</init_topic>
+</plugin>
+```
 ## Running Multiple Vehicles
 
 Each instance of `bin/LRAUV` is tied to a single vehicle. In order to work with multiple vehicles, multiple instances of `bin/LRAUV` must be spun up.
