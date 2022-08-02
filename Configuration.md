@@ -225,6 +225,26 @@ Alternatively this data can also be loaded through the [[world config GUI plugin
 
 ## Tethys Comm Plugin
 
+These are the parameters that can be used to configure the Tethys Comm plugin:
+
+* `<namespace>` - The namespace on which this plugin should use for it's topics.
+* `<command_topic>` - Topic where it should subscribe to wait for command messages.
+* `<state_topic>` - Topic on where to publish the full [[state message|Message-definitions#lrauvstate]].
+* `<debug_printout>` - 0 means no debug, 1 debug output will be printed. 
+* `<ocean_density>`- A means to set the ocean density that is also reported in the [[sate message|Message-definitions#lrauvstate]].
+
+```
+<plugin
+  filename="TethysCommPlugin"
+  name="tethys::TethysCommPlugin">
+  <namespace>tethys</namespace>
+  <command_topic>tethys/command_topic</command_topic>
+  <state_topic>tethys/state_topic</state_topic>
+  <debug_printout>0</debug_printout>
+  <ocean_density>1025</ocean_density>
+</plugin>
+```
+
 ## Running Multiple Vehicles
 
 Each instance of `bin/LRAUV` is tied to a single vehicle. In order to work with multiple vehicles, multiple instances of `bin/LRAUV` must be spun up.
