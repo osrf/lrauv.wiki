@@ -46,7 +46,7 @@ This is an overview of the processing of commands by the Tethys Comm Plugin and 
   <img width="90%" src="https://user-images.githubusercontent.com/3855564/182349051-56e959a1-66c1-4e4f-b478-365d0184e354.png" alt="LRUAV Send Command Architecture">
 </p>
 
-For more information on how to use this plugin please visit: [[Tethys Comm Plugin Configuration|Configuration#tethys-comm-plugin]], [[Tethys Comm Plugin API|#thethys-comm-plugin]].
+For more information on how to use this plugin please visit: [[Tethys Comm Plugin Configuration|Configuration#tethys-comm-plugin]], [[Tethys Comm Plugin API|API#thethys-comm-plugin]].
 
 ### Doppler Velocity Log System
 
@@ -60,11 +60,13 @@ Doppler Velocity Log (DVL) sensor, built as a custom rendering sensor to leverag
   <img width="60%" src="https://user-images.githubusercontent.com/3855564/180211382-f4137efb-1381-419b-a3ff-0bd1c6fc42b4.gif" alt="Doppler Velocity Log Sensor">
 </p>
 
-For more information on how to use this plugin please visit: [[Doppler Velocity Log (DVL) Sensor Configuration|Configuration#the-doppler-velocity-log-dvl-sensor]], [[Tethys Comm Plugin API|#thethys-comm-plugin]].
+For more information on how to use this plugin please visit: [[Doppler Velocity Log (DVL) Sensor Configuration|Configuration#the-doppler-velocity-log-dvl-sensor]].
 
 ### Range Bearing
 
 This plugin simulates a two way ranging protocol over an acoustic network including the delays in the system.
+
+If you want to know how to configure this plugin please visit the [[Range Bearing configuration section|Configuration#range-bearing]] and [[check here|API#range-bearing-plugin]] to learn about the API it offers.
 
 ### Science Sensors Systems
 
@@ -77,11 +79,11 @@ System that creates and updates the science sensors that are read from a `csv` f
 
 #### Lookup Sensor
 
-Generic sensor type for sensors that look up a value in a table.
+Generic macro for sensors that look up a value in a table. It is currently used by the Science Sensors System to generate the sensors that are feed from a `csv` file.
 
 ## World Environment
 
-These are plugins that help simulate parts of the environment where the robot moves.
+These are plugins that help simulate parts of the environment where the robot moves. 
 
 ### Acoustic Comms Pugin
 
