@@ -170,3 +170,7 @@ Allows the user to load a CSV file with data to configure the different environm
 <p align="center">
   <img width="60%" src="https://user-images.githubusercontent.com/3855564/180146084-2890ba5d-f615-446d-b80c-d2cdb3dedb15.png" alt="World Config Plugin">
 </p>
+
+To learn more about the World Config Plugin:
+
+* [[World Config Plugin API|API#world-config-plugin]]
