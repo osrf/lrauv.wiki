@@ -15,7 +15,7 @@
 
 [[API]]
 
-[[Message definitions]]
+[[Message Definitions]]
 
 ### Data Generation
 ***
