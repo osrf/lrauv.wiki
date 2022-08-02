@@ -33,7 +33,6 @@ These are the definitions of the messages used for the communication with the LR
 | Name | Type | Default | Notes |
 | ------ | ------ | ------ | ------ | 
 | type | `TargetType` | | Type of target used for tracking, can any value from: DVL_TARGET_UNSPECIFIED, DVL_TARGET_BOTTOM or DVL_TARGET_WATER_MASS |
-| 
 | range | [DVLRangeEstimate](#dvlrangeestimate)| | Target range (or distance). |
 | position | [DVLKinematicEstimate](#dvlkinematicestimate) | | Target position estimate. |
 
