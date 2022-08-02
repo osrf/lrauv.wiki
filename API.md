@@ -79,11 +79,6 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 | ----------- | ----------- | ----------- | 
 |`/tethys/command_topic`| [lrauv_ignition_plugins::msgs:: LRAUVCommand](Message-definitions#lrauvcommand) | Topic on which robot commands are received. |
 |`/tethys/state_topic`| [lrauv_ignition_plugins::msgs:: LRAUVState](Message-definitions#lrauvstate) | Topic on which robot state is published. |
-
-### [NavSat](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1NavSat.html#details)
-
-| Topic | Message | Usage |
-| ----------- | ----------- | ----------- | 
 |`/tethys/navsat`| [gz::msgs::NavSat](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1NavSat.html) | Topic where NavSat reports position and velocity in spherical coordinates (latitude / longitude). Defined by `<topic>`. |
 
 ### [[Range Bearing Plugin\|Architectural-Overview#range-bearing]]
