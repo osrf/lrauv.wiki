@@ -4,19 +4,13 @@ The simulation is structured in the form of Gazebo plugins. Each one of them add
 
 ## Overall Architecture
 
-<p align="center">
-  <img width="90%" src="https://user-images.githubusercontent.com/3855564/182143785-038e9cc6-dfd1-4938-9ce2-54a2179e565f.png" alt="LRUAV Control Feedback Architecture">
-</p>
+The primary way to interact with the simulation is through the [Tethys Comm Plugin](Architectural-Overview#tethys-comm-plugin). The control software will read process the [state messages|Message-definitions#lrauvstate] in order to produce the [[LRAUVCommand|Message-definitions#lrauvcommand]] that send the commands to the LRUAV:
 
 <p align="center">
-  <img width="100%" src="https://user-images.githubusercontent.com/3855564/182153154-547ba2d9-339d-4196-bdf9-f7475396fa21.png" alt="LRUAV Send Command Architecture">
+  <img width="70%" src="https://user-images.githubusercontent.com/3855564/182348153-8b2c6b9d-76b6-4702-a4bd-2510909a562d.png" alt="LRUAV Control Feedback Architecture">
 </p>
 
-<p align="center">
-  <img width="100%" src="https://user-images.githubusercontent.com/3855564/182291471-684ec469-48a8-4145-a9a9-dd5106dd37d4.png" alt="LRUAV State Message Architecture">
-</p>
-
-
+Check the [Tethys Comm Plugin architecture](Architectural-Overview#tethys-comm-plugin) for more information on how it operates.
 
 ## Plugins Details
 
@@ -26,34 +20,51 @@ The plugins used here relate to different parts of the simulation system dependi
 | LRAUV  | World Environment | User Interface |
 | :--------: | :--------: | :--------: |
 | <img width="100%" src="https://user-images.githubusercontent.com/3855564/180935310-34f19d07-ca13-49fc-91e6-9af60c8e9963.png" alt="Tethys LRAUV"> | <img width="100%" src="https://user-images.githubusercontent.com/3855564/180936540-f2c5f5e9-a225-4aa6-b3aa-b47954147b01.png" alt="Gazebo Sim Water World">  | <img width="60%" src="https://user-images.githubusercontent.com/3855564/180938402-1c07ee3e-96bc-478c-b20c-1ed8f3a8d430.png" alt="Tethys Gazebo Sim">  |
-| [Doppler Velocity Log System](#doppler-velocity-log-system) | [Acoustic Comms Plugin](#acoustic-comms-pugin)  | [Control Panel Plugin](#control-panel-plugin)  |
+| [Tethys Comm Plugin](#tethys-comm-plugin) | [Acoustic Comms Plugin](#acoustic-comms-pugin)  | [Control Panel Plugin](#control-panel-plugin)  |
 | [Doppler Velocity Log](#doppler-velocity-log) | [Hydrodynamics Plugin](#hydrodynamics-plugin) | [Reference Axis](#reference-axis) |
 | [Range Bearing](#range-bearing) | [World Comm Plugin](#world-comm-plugin) | [Spawn Panel Plugin](#spawn-panel-plugin) |
-| [Tethys Comm Plugin](#tethys-comm-plugin) | [Time Analysis Plugin](#time-analysis-plugin) | [World Config Plugin](#world-config-plugin)|
+| [Doppler Velocity Log System](#doppler-velocity-log-system) | [Time Analysis Plugin](#time-analysis-plugin) | [World Config Plugin](#world-config-plugin)|
 | [Science Sensor Systems](#science-sensors-systems) | |
 
 ## LRAUV Tethys
 
 These are plugins that simulate different parts or behaviors of the Tethys class LRAUV.
 
+### Tethys Comm Plugin
+
+This plugin takes care of the communication with the LRAUV Simulated Vehicle. This is the main point for the control software to send commands and the main source of information about the state of the simulation. As shown in the general architecture image above, the control software will use the state information to create the next command that will be sent to the Tethys Comm Plugin to indicate new actions.
+
+Here is an overview on the architecture related to how the information is collected to Tethys Comm Plugin to create the [[state message|Message-definitions#lrauvstate]] and send publish it for the control software to read it:
+
+<p align="center">
+  <img width="90%" src="https://user-images.githubusercontent.com/3855564/182349691-5abbb9eb-02de-4e63-9d94-24f4164bc6c6.png" alt="LRUAV State Message Architecture">
+</p>
+
+This is an overview of the processing of commands by the Tethys Comm Plugin and how the different parts of the [[LRAUVCommand|Message-definitions#lrauvcommand]] reach the correct entities in the system:
+
+<p align="center">
+  <img width="90%" src="https://user-images.githubusercontent.com/3855564/182349051-56e959a1-66c1-4e4f-b478-365d0184e354.png" alt="LRUAV Send Command Architecture">
+</p>
+
+For more information on how to use this plugin please visit: [[Tethys Comm Plugin Configuration|Configuration#tethys-comm-plugin]], [[Tethys Comm Plugin API|#thethys-comm-plugin]].
+
 ### Doppler Velocity Log System
+
 System that creates and updates DopplerVelocityLog (DVL) sensors.
 
 #### Doppler Velocity Log
 
-Doppler velocity log (DVL) sensor, built as a custom rendering sensor to leverage GPU shaders for speed.
+Doppler Velocity Log (DVL) sensor, built as a custom rendering sensor to leverage GPU shaders for speed.
 
 <p align="center">
   <img width="60%" src="https://user-images.githubusercontent.com/3855564/180211382-f4137efb-1381-419b-a3ff-0bd1c6fc42b4.gif" alt="Doppler Velocity Log Sensor">
 </p>
 
+For more information on how to use this plugin please visit: [[Doppler Velocity Log (DVL) Sensor Configuration|Configuration#the-doppler-velocity-log-dvl-sensor]], [[Tethys Comm Plugin API|#thethys-comm-plugin]].
+
 ### Range Bearing
 
 This plugin simulates a two way ranging protocol over an acoustic network including the delays in the system.
-
-### Tethys Comm Plugin
-
-This plugin takes care of the communication with the LRAUV Simulated Vehicle.
 
 ### Science Sensors Systems
 
