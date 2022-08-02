@@ -143,6 +143,10 @@ Unfortunately, the floating text doesn't work on Ogre2 yet, so to see it, you ne
 
 `ign gazebo buoyant_tethys.sdf -v 4 -r --render-engine=ogre`
 
+To learn more about how to set up the reference axis plugin:
+
+*[[Reference Axis Plugin Configuration|Configuration#reference-axis]]
+
 ### Control Panel Plugin
 
 This plugin adds UI controls over the Tethys class LRAUV. It allows the user to change the values of the rudder, elevator, mass shifter, thruster, buoyancy engine and to drop the weight.
