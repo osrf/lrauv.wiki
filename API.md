@@ -81,12 +81,18 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 |`/tethys/state_topic`| [lrauv_ignition_plugins::msgs:: LRAUVState](Message-definitions#lrauvstate) | Topic on which robot state is published. |
 |`/tethys/navsat`| [gz::msgs::NavSat](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1NavSat.html) | Topic where NavSat reports position and velocity in spherical coordinates (latitude / longitude). Defined by `<topic>`. |
 
-### [[Range Bearing Plugin\|Architectural-Overview#range-bearing]]
+### [[World Comm Plugin|Architectural-Overview#world-comm-plugin]]
 
 | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | 
-| `/tethys/range_bearing/requests` | [rauv_ignition_plugins::msgs:: LRAUVRangeBearingRequest](Message-definitions#lrauvrangebearingrequest) | Topic where the plugin listens for range bearing requests. |
-| `/tethys/range_bearing/responses` | [lrauv_ignition_plugins::msgs:: LRAUVRangeBearingResponse](#lrauvrangebearingresponse) | Topic where the range bearing responses are published.|
+| `/lrauv/init` | [lrauv_ignition_plugins::msgs::LRAUVInit](Message-definitions#lrauvinit) | Listens here to spawn new vehicles. |
+
+### [[Range Bearing Plugin|Architectural-Overview#range-bearing]]
+
+| Topic | Message | Usage |
+| ----------- | ----------- | ----------- | 
+| `/tethys/range_bearing/requests` | [lrauv_ignition_plugins::msgs:: LRAUVRangeBearingRequest](Message-definitions#lrauvrangebearingrequest) | Topic where the plugin listens for range bearing requests. |
+| `/tethys/range_bearing/responses` | [lrauv_ignition_plugins::msgs:: LRAUVRangeBearingResponse](Message-definitions#lrauvrangebearingresponse) | Topic where the range bearing responses are published.|
 
 ### [Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html)
 
