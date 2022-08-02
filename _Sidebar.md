@@ -5,13 +5,13 @@
 
 [[Examples and Tutorials]]
 
-[[Configuration]]
-
 [[Debugging]]
 
 ### Simulation Intrinsics
 ***
 [[Architectural Overview]]
+
+[[Configuration]]
 
 [[API]]
 
