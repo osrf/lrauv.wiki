@@ -24,7 +24,7 @@ The plugins used here relate to different parts of the simulation system dependi
 | [Doppler Velocity Log](#doppler-velocity-log) | [Hydrodynamics Plugin](#hydrodynamics-plugin) | [Reference Axis](#reference-axis) |
 | [Range Bearing](#range-bearing) | [World Comm Plugin](#world-comm-plugin) | [Spawn Panel Plugin](#spawn-panel-plugin) |
 | [Doppler Velocity Log System](#doppler-velocity-log-system) | [Time Analysis Plugin](#time-analysis-plugin) | [World Config Plugin](#world-config-plugin)|
-| [Science Sensor Systems](#science-sensors-systems) | |
+| [Science Sensor System](#science-sensors-system) | |
 
 ## LRAUV Tethys
 
