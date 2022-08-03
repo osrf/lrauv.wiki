@@ -107,9 +107,9 @@ Once the script is run the tiles will be created in the output path. A `csv` wit
 
 Further processing can be done with the `utm_tiles_to_decdeg.py` script which converts Universal Transverse Mercator (UTM) northings and eastings coordinates to WGS84 Lat/Lon decimal degree. It accepts the following options:
 
-* `-p/--dem_path` The path to  tiles folder. (required)
+* `-p/--dem_path` The path to tiles folder. (required)
 * `-z/--utm_zone` The DEM utm zone. (required)
 
-
+The new tiles will appear in the tiles folder.
 
 
