@@ -5,8 +5,6 @@
 
 [[Examples and Tutorials]]
 
-[[Debugging]]
-
 ### Simulation Intrinsics
 ***
 [[Architectural Overview]]
@@ -22,3 +20,9 @@
 [[How to generate new science data?]]
 
 [[How to generate new DEMs?]]
+
+### Development
+***
+[[Debugging]]
+
+[[CI]]
