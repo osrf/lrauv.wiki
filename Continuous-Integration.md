@@ -1,5 +1,3 @@
-## Continuous Integration
-
 Currently the Continuous Integration tests for the LRRAUV repository use docker to cover the following aspects:
 
 * Dynamics: hydrodynamics and hydrostatics.
