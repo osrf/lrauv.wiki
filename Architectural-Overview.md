@@ -4,10 +4,12 @@ The simulation is structured in the form of Gazebo plugins. Each one of them add
 
 ## Overall Architecture
 
-The primary way to interact with the simulation is through the [Tethys Comm Plugin](Architectural-Overview#tethys-comm-plugin). The control software will read process the [state messages|Message-definitions#lrauvstate] in order to produce the [[LRAUVCommand|Message-definitions#lrauvcommand]] that send the commands to the LRUAV:
+The primary way to interact with the simulation is through the [Tethys Comm Plugin](Architectural-Overview#tethys-comm-plugin). The control software will read process the [state messages|Message-definitions#lrauvstate] in order to produce the [[LRAUVCommand|Message-definitions#lrauvcommand]] that send the commands to the LRUAV (click on the image to access the version with info links):
 
 <p align="center">
-  <img width="70%" src="https://user-images.githubusercontent.com/3855564/182348153-8b2c6b9d-76b6-4702-a4bd-2510909a562d.png" alt="LRUAV Control Feedback Architecture">
+  <a href="https://raw.githubusercontent.com/wiki/osrf/lrauv/media/LRUAV_Architecture_Overview.pdf">
+    <img width="70%" src="https://user-images.githubusercontent.com/3855564/182348153-8b2c6b9d-76b6-4702-a4bd-2510909a562d.png" alt="LRUAV Control Feedback Architecture">
+  </a>
 </p>
 
 Check the [Tethys Comm Plugin architecture](Architectural-Overview#tethys-comm-plugin) for more information on how it operates.
@@ -34,16 +36,20 @@ These are plugins that simulate different parts or behaviors of the Tethys class
 
 This plugin takes care of the communication with the LRAUV Simulated Vehicle. This is the main point for the control software to send commands and the main source of information about the state of the simulation. As shown in the general architecture image above, the control software will use the state information to create the next command that will be sent to the Tethys Comm Plugin to indicate new actions.
 
-Here is an overview on the architecture related to how the information is collected to Tethys Comm Plugin to create the [[state message|Message-definitions#lrauvstate]] and send publish it for the control software to read it:
+Here is an overview on the architecture related to how the information is collected to Tethys Comm Plugin to create the [[state message|Message-definitions#lrauvstate]] and send publish it for the control software to read it (click on the image to access the version with info links):
 
 <p align="center">
-  <img width="90%" src="https://user-images.githubusercontent.com/3855564/182349691-5abbb9eb-02de-4e63-9d94-24f4164bc6c6.png" alt="LRUAV State Message Architecture">
+  <a href="https://raw.githubusercontent.com/wiki/osrf/lrauv/media/LRUAV_Command_Message_Architecture.pdf">
+    <img width="90%" src="https://user-images.githubusercontent.com/3855564/182349691-5abbb9eb-02de-4e63-9d94-24f4164bc6c6.png" alt="LRUAV State Message Architecture">
+  </a>
 </p>
 
-This is an overview of the processing of commands by the Tethys Comm Plugin and how the different parts of the [[LRAUVCommand|Message-definitions#lrauvcommand]] reach the correct entities in the system:
+This is an overview of the processing of commands by the Tethys Comm Plugin and how the different parts of the [[LRAUVCommand|Message-definitions#lrauvcommand]] reach the correct entities in the system (click on the image to access the version with info links):
 
 <p align="center">
-  <img width="90%" src="https://user-images.githubusercontent.com/3855564/182349051-56e959a1-66c1-4e4f-b478-365d0184e354.png" alt="LRUAV Send Command Architecture">
+  <a href="https://raw.githubusercontent.com/wiki/osrf/lrauv/media/LRUAV_Command_Message_Architecture.pdf">
+    <img width="90%" src="https://user-images.githubusercontent.com/3855564/182349051-56e959a1-66c1-4e4f-b478-365d0184e354.png" alt="LRUAV Send Command Architecture">
+  </a>
 </p>
 
 To learn more about how to use the Tethys Comm Plugin:
@@ -87,7 +93,7 @@ To learn more about how to use the Science Sensor System:
 * [[Science Sensor System Configuration|Configuration#science-sensors-system]]
 * [[Science Sensor System Topics (API)|API#science-sensors-system]]
 * [[Science Sensor System Services (API)|API#science-sensors-system-1]]
-* [[Generate and Load new Science Data|How-to-generate-new-science-data%3F]]
+* [[Generate and Load new Science Data|How-to-generate-new-science-data?]]
 
 #### Lookup Sensor
 
