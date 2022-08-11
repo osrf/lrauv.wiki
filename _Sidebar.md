@@ -25,4 +25,4 @@
 ***
 [[Debugging]]
 
-[[CI]]
+[[Continuous Integration]]
