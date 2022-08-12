@@ -4,7 +4,7 @@ The simulation is structured in the form of Gazebo plugins. Each one of them add
 
 ## Overall Architecture
 
-The primary way to interact with the simulation is through the [Tethys Comm Plugin](Architectural-Overview#tethys-comm-plugin). The control software will read process the [state messages|Message-definitions#lrauvstate] in order to produce the [[LRAUVCommand|Message-definitions#lrauvcommand]] that send the commands to the LRUAV (click on the image to access the version with info links):
+The primary way to interact with the simulation is through the [Tethys Comm Plugin](Architectural-Overview#tethys-comm-plugin). The control software will read process the [[state messages|Message-definitions#lrauvstate]] in order to produce the [[LRAUVCommand|Message-definitions#lrauvcommand]] that send the commands to the LRUAV (click on the image to access the version with info links):
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/wiki/osrf/lrauv/media/LRUAV_Architecture_Overview.pdf">
