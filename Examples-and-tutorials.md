@@ -355,7 +355,7 @@ To get started instantiate a world using ignition:
 ```
 ign gazebo -v4 acoustic_comms_fixture.sdf
 ```
-Two boxes will be spawned. Each of these boxes has an instance of the comms plugin and the range bearing plugin. The boxes publish what they receive on the `/comms/external/{address}/rx` topic. The comms client will also forward data published from the `/comms/external/{address}/tx`topic to the relevant client. In a new terminal enter:
+Three boxes will be spawned. Each of these boxes has an instance of the comms plugin and the range bearing plugin. The boxes publish what they receive on the `/comms/external/{address}/rx` topic. The comms client will also forward data published from the `/comms/external/{address}/tx`topic to the relevant client. In a new terminal enter:
 ```
 ign topic --list
 ```
