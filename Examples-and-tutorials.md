@@ -346,7 +346,7 @@ msg.set_type(AcousticMsg::MessageType::LRAUVAcousticMessage_MessageType_Other);
 msg.set_data("test_message");
 client1.SendPacket(msg);
 ```
-An example may be found in the tests [here](https://github.com/osrf/lrauv/blob/main/lrauv_ignition_plugins/test/test_comms.cc).
+An example may be found in the tests [here](https://github.com/osrf/lrauv/blob/main/lrauv_system_tests/test/vehicle/test_acoustic_comms.cc).
 
 #### Direct method
 For this method you will need to understand how `ignition-transport` works. It is recommended to read [this tutorial first](https://ignition-transport.readthedocs.io/en/ign-transport3/messages/messages.html).
