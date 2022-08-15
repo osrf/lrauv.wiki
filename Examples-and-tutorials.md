@@ -101,10 +101,8 @@ corner of the GUI, or by pressing the space bar.
 The MBARI LRAUV Main Vehicle Application (MVA) contains everything needed to
 control and operate the vehicle in the real world and in simulation.
 
-Time synchronization has been done between the MBARI application and the
-Ignition simulation, such that in most cases, the controller and the simulation
-should be running in synchronization.
-There may be corner cases that still need to be resolved.
+The MBARI application relies on the Gazebo simulated clock for timekeeping, such that in most cases, 
+both controller and simulation should be synchronized. There may be corner cases that still need to be resolved.
 
 This section assumes you have either compiled the target from source or are
 using the MBARI public Docker image, which has everything pre-compiled.
