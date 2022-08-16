@@ -324,29 +324,33 @@ In this tutorial we will be exploring how to send and receive *data* packets. Th
 using namespace tethys;
 using AcousticMsg = lrauv_ignition_plugins::msgs::LRAUVAcousticMessage;
 
-// Bind client to address 1
-CommsClient client(1, [](const auto msg){
-   // Your callback function
-   // To get the data call
-   msg.data();
-   // To get who the message is from
-   msg.from();
-});
+int main(int _argc, char **_argv)
+{
 
-// For sending data
+  // For sending data
+  // Bind client to address 1
+  CommsClient client(1, [](const auto msg){
+    // Your callback function
+    // To get who the message is from
+    std::cout << "From: " << msg.from();
+    // To get the data call
+    std::cout << "Data: " << msg.data();
+  });
 
-AcousticMsg msg;
-// Who to send to
-msg.set_to(2);
-// From who
-msg.set_from(1);
-// `LRAUVAcousticMessage_MessageType_Other` means its a data packet
-msg.set_type(AcousticMsg::MessageType::LRAUVAcousticMessage_MessageType_Other);
-// The data
-msg.set_data("test_message");
-client1.SendPacket(msg);
+  AcousticMsg msg;
+  // Who to send to
+  msg.set_to(2);
+  // From who
+  msg.set_from(1);
+  // `LRAUVAcousticMessage_MessageType_Other` means its a data packet
+  msg.set_type(AcousticMsg::MessageType::LRAUVAcousticMessage_MessageType_Other);
+  // The data
+  msg.set_data("test_message");
+  client.SendPacket(msg);
+
+}
 ```
-An example may be found in the tests [here](https://github.com/osrf/lrauv/blob/main/lrauv_system_tests/test/vehicle/test_acoustic_comms.cc).
+The tests [here](https://github.com/osrf/lrauv/blob/main/lrauv_system_tests/test/vehicle/test_acoustic_comms.cc) also contain related examples.
 
 #### Direct method
 For this method you will need to understand how `ignition-transport` works. It is recommended to read [this tutorial first](https://ignition-transport.readthedocs.io/en/ign-transport3/messages/messages.html).
@@ -361,45 +365,48 @@ ign topic --list
 ```
 You should see two sets of RX and TX topics. Here is a minimal echo program:
 ```c++
-  #include <ignition/transport/Node.hh>
-  #include "lrauv_acoustic_message.pb.h"
+#include <unistd.h>
+#include <gz/transport/Node.hh>
+#include "lrauv_ignition_plugins/lrauv_acoustic_message.pb.h"
 
-  int address = 1;
-  ignition::transport::Node node;
-  ignition::transport::Node::Publisher transmitter;
-  
-  //////////////////////////////////////////////////
-  /// \brief Function called each time a message is recieved by the comms subsystem.
-  void cb(const lrauv_ignition_plugins::msgs::LRAUVAcousticMessage &_msg)
-  {
-    std::cout << msg.from() << ": " << msg.data();
+int address = 1;
+gz::transport::Node node;
+gz::transport::Node::Publisher transmitter;
+using AcousticMsg = lrauv_ignition_plugins::msgs::LRAUVAcousticMessage;
 
-    lrauv_ignition_plugins::msgs::LRAUVAcousticMessage returnMsg;
-    // Who to send to
-    msg.set_to(msg.from());
-    // From who  
-    msg.set_from(address);
+//////////////////////////////////////////////////
+/// \brief Function called each time a message is recieved by the comms subsystem.
+void cb(const lrauv_ignition_plugins::msgs::LRAUVAcousticMessage &_msg)
+{
+  std::cout << _msg.from() << ": " << _msg.data();
 
-    // `LRAUVAcousticMessage_MessageType_Other` means its a data packet
-    msg.set_type(AcousticMsg::MessageType::LRAUVAcousticMessage_MessageType_Other);
+  lrauv_ignition_plugins::msgs::LRAUVAcousticMessage returnMsg;
+  // Who to send to
+  returnMsg.set_to(_msg.from());
 
-    // The data
-    msg.set_data(msg.data);
+  // From who
+  returnMsg.set_from(address);
 
-    // Send the data
-    transmitter.Publish(msg);
-  }
+  // `LRAUVAcousticMessage_MessageType_Other` means its a data packet
+  returnMsg.set_type(AcousticMsg::MessageType::LRAUVAcousticMessage_MessageType_Other);
 
-  int main(int argc, char** argv)
-  {
-    transmitter = node.Advertise<lrauv_ignition_plugins::msgs::LRAUVAcousticMessage>(
-      "/comms/external/" + std::to_string(address) + "/tx");
+  // The data
+  returnMsg.set_data(_msg.data());
 
-    node.Subscribe(
-      "/comms/external/" + std::to_string(address) + "/rx",
-      cb
-    );
+  // Send the data
+  transmitter.Publish(returnMsg);
+}
 
-    while(true) { sleep(1); }
-  }
+int main(int argc, char** argv)
+{
+  transmitter = node.Advertise<lrauv_ignition_plugins::msgs::LRAUVAcousticMessage>(
+    "/comms/external/" + std::to_string(address) + "/tx");
+
+  node.Subscribe(
+    "/comms/external/" + std::to_string(address) + "/rx",
+    cb
+  );
+
+  while(true) { sleep(1); }
+}
 ```
