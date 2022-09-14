@@ -65,7 +65,7 @@ colcon build --cmake-args "-DBUILD_TESTING=ON"
 ```
 
 > You can pass `--cmake-args ' -DENABLE_PROFILER=1'` to use the profiler.
-> See more on [this tutorial](https://ignitionrobotics.org/api/common/4.4/profiler.html)
+> See more on [this tutorial](https://gazebosim.org/api/common/4/profiler.html)
 
 
 ## Generate and use a container
@@ -79,9 +79,9 @@ installed. Next, simply run the following command:
 docker/build_and_run_docker.sh
 ```
 
-To join in a separate terminal, remember to source Ignition and the workspace:
+To join in a separate terminal, remember to source Gazebo and the workspace:
 ```
 docker/join.sh mbari_lrauv
-. /home/ign_ws/install/setup.bash
+. /home/gz_ws/install/setup.bash
 . /home/colcon_ws/install/setup.bash
 ```
