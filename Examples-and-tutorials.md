@@ -1,18 +1,18 @@
-1. [Test simulation in Ignition standalone (without MBARI integration)](#test-simulation-in-ignition-standalone-without-mbari-integration)
+1. [Test simulation in Gazebo standalone (without MBARI integration)](#test-simulation-in-gazebo-standalone-without-mbari-integration)
 1. [Test integration with MBARI LRAUV code base](#test-integration-with-mbari-lrauv-code-base)
-1. [Run missions designed for Ignition integration tests](#run-missions-designed-for-ignition-integration-tests)
+1. [Run missions designed for Gazebo integration tests](#run-missions-designed-for-gazebo-integration-tests)
 1. [The Acoustics Subsystem](#how-to-send-and-receive-data-packets-on-the-acoustic-subsystem)
 1. [[Performing Range Bearing using a C++ client|Performing-Range-Bearing-using-a-CPP-client]]
 1. [Writing your own environmental acoustic model plugin.](https://github.com/osrf/lrauv/wiki/Writing-an-environmental-comms-model)
 
-## Test simulation in Ignition standalone (without MBARI integration)
+## Test simulation in Gazebo standalone (without MBARI integration)
 
 This repo comes with an empty example world. To run this example world simply
 source the colcon workspace and run:
 
 ```
 . install/setup.bash
-ign gazebo buoyant_tethys.sdf
+gz sim buoyant_tethys.sdf
 ```
 
 You should see Gazebo Sim with the LRAUV like this:
@@ -50,7 +50,7 @@ the `lrauv-application` repository, i.e.:
 
 For quick reference, compilation boils down to running this on the right branch:
 ```
-make ignition
+make gazebo
 ```
 
 ### MBARI public Docker image
@@ -58,7 +58,7 @@ make ignition
 A public Docker image is available for people without access to the MBARI
 codebase.
 [MBARI's image on DockerHub](https://hub.docker.com/r/mbari/lrauv-ignition-sim)
-contains Ignition, MBARI's LRAUV code base, and this repository.
+contains Gazebo, MBARI's LRAUV code base, and this repository.
 All the code has been compiled.
 ```
 docker pull mbari/lrauv-ignition-sim
@@ -74,11 +74,11 @@ Once inside a container, source the colcon workspaces:
 ```
 This needs to be done for each terminal.
 
-### Run the Ignition simulation
+### Run the Gazebo simulation
 
 For ease of development, the following world is set up to run at a real time
 factor (RTF) of 0 (as fast as possible) and a step size of 0.02 seconds.
-That is significantly faster than the default Ignition setting of RTF 1 and
+That is significantly faster than the default Gazebo setting of RTF 1 and
 step size 0.001 seconds, which will give real time performance and roughly the
 nominal vehicle speed of 1 m/s.
 
@@ -87,13 +87,13 @@ Inspector panel and then Physics Group.
 Alternatively, they can be changed prior to compilation in the world SDF under
 `<physics><max_step_size>` and `<physics><real_time_factor>`.
 
-Launch the Ignition simulation:
+Launch the Gazebo simulation:
 ```
-ign gazebo buoyant_tethys.sdf
+gz sim buoyant_tethys.sdf
 ```
 For verbose debug output, add `--verbose 4`.
 
-Unpause Ignition by clicking on the triangle play button in the lower-left
+Unpause Gazebo by clicking on the triangle play button in the lower-left
 corner of the GUI, or by pressing the space bar.
 
 ### Run the MBARI LRAUV application
@@ -181,10 +181,10 @@ HorizontalControl-->HorizontalControl.rudderAngleAction=0.000000 rad
 SpeedControl-->SpeedControl.propOmegaAction=0.000000 rad/s
 ```
 
-## Run missions designed for Ignition integration tests
+## Run missions designed for Gazebo integration tests
 
 The following are "unit test" missions that test one or two actuators at a time.
-Run one at a time, in separate runs of Ignition and the Main Vehicle Application
+Run one at a time, in separate runs of Gazebo and the Main Vehicle Application
 (`bin/LRAUV`):
 ```
 run RegressionTests/IgnitionTests/Default.xml
@@ -313,16 +313,16 @@ to let the system finish loading, before issuing control commands.
 
 The Acoustics Subsystem was designed to be very flexible. It consists of a data-bus on which all messages are publicly forwarded, a CommsModel which provides the environmental model that determines how a packet should be forwarded and whether or not the packet should be dropped or garbled. By default the Comms subsystem comes with a `SimpleAcousticModel` which only delays the transmission of the message based on the position of the transmitter and receiver in water. The comms model however is flexible enough so that we can apply the appropriate delays.
 
-In this tutorial we will be exploring how to send and receive *data* packets. There are two ways of doing this. The first is using the [`lrauv_ignition_plugins/comms/CommsClient.hh`](https://github.com/osrf/lrauv/blob/main/lrauv_ignition_plugins/include/lrauv_ignition_plugins/comms/CommsClient.hh) header and the second is directly calling the relevant ignition topics (reading the linked header should also give you a rough idea of how to write your own client).
+In this tutorial we will be exploring how to send and receive *data* packets. There are two ways of doing this. The first is using the [`lrauv_gazebo_plugins/comms/CommsClient.hh`](https://github.com/osrf/lrauv/blob/main/lrauv_gazebo_plugins/include/lrauv_gazebo_plugins/comms/CommsClient.hh) header and the second is directly calling the relevant gazebo topics (reading the linked header should also give you a rough idea of how to write your own client).
 
 #### Using `CommsClient`
 
 `CommsClient` is an extremely easy to use method for handling sending of messages, however it needs C++11 or above to be used. The usage is as follows:
 ```C++
-#include <lrauv_ignition_plugins/comms/CommsClient.hh>
+#include <lrauv_gazebo_plugins/comms/CommsClient.hh>
 
 using namespace tethys;
-using AcousticMsg = lrauv_ignition_plugins::msgs::LRAUVAcousticMessage;
+using AcousticMsg = lrauv_gazebo_plugins::msgs::LRAUVAcousticMessage;
 
 using namespace std::literals::chrono_literals;
 
@@ -375,34 +375,34 @@ int main(int _argc, char **_argv)
 The tests [here](https://github.com/osrf/lrauv/blob/main/lrauv_system_tests/test/vehicle/test_acoustic_comms.cc) also contain related examples.
 
 #### Direct method
-For this method you will need to understand how `ignition-transport` works. It is recommended to read [this tutorial first](https://ignition-transport.readthedocs.io/en/ign-transport3/messages/messages.html).
+For this method you will need to understand how `gazebo-transport` works. It is recommended to read [this tutorial first](https://gazebosim.org/api/transport/11/messages.html).
 
-To get started instantiate a world using ignition:
+To get started instantiate a world using Gazebo:
 ```
-ign gazebo -v4 acoustic_comms_fixture.sdf
+gz sim -v4 acoustic_comms_fixture.sdf
 ```
 Three boxes will be spawned. Each of these boxes has an instance of the comms plugin and the range bearing plugin. The boxes publish what they receive on the `/comms/external/{address}/rx` topic. The comms client will also forward data published from the `/comms/external/{address}/tx`topic to the relevant client. In a new terminal enter:
 ```
-ign topic --list
+gz topic --list
 ```
 You should see two sets of RX and TX topics. Here is a minimal echo program:
 ```c++
 #include <unistd.h>
 #include <gz/transport/Node.hh>
-#include "lrauv_ignition_plugins/lrauv_acoustic_message.pb.h"
+#include "lrauv_gazebo_plugins/lrauv_acoustic_message.pb.h"
 
 int address = 1;
 gz::transport::Node node;
 gz::transport::Node::Publisher transmitter;
-using AcousticMsg = lrauv_ignition_plugins::msgs::LRAUVAcousticMessage;
+using AcousticMsg = lrauv_gazebo_plugins::msgs::LRAUVAcousticMessage;
 
 //////////////////////////////////////////////////
 /// \brief Function called each time a message is recieved by the comms subsystem.
-void cb(const lrauv_ignition_plugins::msgs::LRAUVAcousticMessage &_msg)
+void cb(const lrauv_gazebo_plugins::msgs::LRAUVAcousticMessage &_msg)
 {
   std::cout << _msg.from() << ": " << _msg.data();
 
-  lrauv_ignition_plugins::msgs::LRAUVAcousticMessage returnMsg;
+  lrauv_gazebo_plugins::msgs::LRAUVAcousticMessage returnMsg;
   // Who to send to
   returnMsg.set_to(_msg.from());
 
@@ -421,7 +421,7 @@ void cb(const lrauv_ignition_plugins::msgs::LRAUVAcousticMessage &_msg)
 
 int main(int argc, char** argv)
 {
-  transmitter = node.Advertise<lrauv_ignition_plugins::msgs::LRAUVAcousticMessage>(
+  transmitter = node.Advertise<lrauv_gazebo_plugins::msgs::LRAUVAcousticMessage>(
     "/comms/external/" + std::to_string(address) + "/tx");
 
   node.Subscribe(
