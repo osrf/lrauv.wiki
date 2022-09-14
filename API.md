@@ -9,7 +9,7 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | 
 | `/comms/internal` | [lrauv_gazebo_plugins::msgs:: LRAUVInternalComms](Message-definitions#lrauvinternalcomms) | Default topic on which to send and listen for internal packets. A prefix can be set through conifiguration.|
-| `/comms/external/<address>/rx` | [lrauv_gaebo_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |Topic on which this plugin will publish received messages. |
+| `/comms/external/<address>/rx` | [lrauv_gazebo_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |Topic on which this plugin will publish received messages. |
 | `/comms/external/<address>/tx` | [lrauv_gazebo_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |This is where the plugin receives the data. |
 
 ### [[Science Sensors System\|Architectural-Overview#science-sensors-system]]
