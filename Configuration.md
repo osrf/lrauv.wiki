@@ -22,12 +22,12 @@ The SDFormat file will contain the details of the world to simulate as well as t
 
 ```
 <plugin
-  filename="ignition-gazebo-physics-system"
+  filename="gz-sim-physics-system"
   name="gz::sim::systems::Physics">
 </plugin>
 ```
 
-You can have a look at some of the world files provided to get familiar to how they are structured [here](https://github.com/osrf/lrauv/tree/main/lrauv_ignition_plugins/worlds).
+You can have a look at some of the world files provided to get familiar to how they are structured [here](https://github.com/osrf/lrauv/tree/main/lrauv_gazebo_plugins/worlds).
 
 ## Acoustic communications
 
@@ -90,8 +90,8 @@ Note the tethys::DopplerVelocityLogSystem plugin must be loaded for these custom
 The following is an example of the configured DVL:
 
 ```
-<sensor type="custom" ignition:type="dvl">
-  <ignition:dvl>
+<sensor type="custom" gazeb:type="dvl">
+  <gazebo:dvl>
     <arrangement degrees="true">
       <beam id="1">
         <aperture></aperture>
@@ -108,7 +108,7 @@ The following is an example of the configured DVL:
     <minimum_range></minimum_range>
     <maximum_range></maximum_range>
     <reference_frame></reference_frame>
-  </ignition:dvl>
+  </gazebo:dvl>
 </sensor>
 ```
 
@@ -208,7 +208,7 @@ Here is an example of the XMLsection loading this plugin:
 </plugin>
 ```
 
-You can find some examples of data files in the [data directory](https://github.com/osrf/lrauv/tree/main/lrauv_ignition_plugins/data) of the lrauv repository. The following fields can be used by indicating their name in the first line of the `csv` file:
+You can find some examples of data files in the [data directory](https://github.com/osrf/lrauv/tree/main/lrauv_gazebo_plugins/data) of the lrauv repository. The following fields can be used by indicating their name in the first line of the `csv` file:
 
 ```
 elapsed_time_second
@@ -285,8 +285,8 @@ Information about the vehicle is hardcoded on the `lrauv-application` code, with
      ////////////////////////////////////////////////////////////////////
 
      //   Vehicle.name            = "Tethys";
-    -   Vehicle.name            = "tethys";  // Use name to match Ignition default SDF
-    +   Vehicle.name            = "daphne";  // Use name to match Ignition default SDF
+    -   Vehicle.name            = "tethys";  // Use name to match Gazebo default SDF
+    +   Vehicle.name            = "daphne";  // Use name to match Gazebo default SDF
         Vehicle.id              = 0 enum;
         Vehicle.kmlColor        = "ff0055ff"; // 4 hex bytes indicating alpha, blue, green, and red
                                             // In this case, orange.
@@ -308,23 +308,23 @@ Information about the vehicle is hardcoded on the `lrauv-application` code, with
 To run simulation, use the empty environment, and start vehicles in order,
 for example:
 
-1. `ign gazebo empty_environment.sdf -v 4`
+1. `gz sim empty_environment.sdf -v 4`
 1. `~/lrauv_ws/src/lrauv-application/bin/LRAUV`
 1. `~/lrauv_ws/src/lrauv-application-2/bin/LRAUV`
 1. Start more `bin/LRAUV` as needed
 
 ## Improve Performance on Large Environments: Enable Levels
 
-Some worlds support [levels](https://ignitionrobotics.org/api/gazebo/6.7/levels.html).
+Some worlds support [levels](https://gazebosim.org/api/gazebo/6.7/levels.html).
 Levels are turned off by default, which means that all heightmap tiles will
 be loaded at all times. When levels are enabled, only the tiles containing
 vehicles (performers) spawned with `WorldCommPlugin` with an
-[lrauv_init](https://github.com/osrf/lrauv/blob/main/lrauv_ignition_plugins/proto/lrauv_init.proto)
+[lrauv_init](https://github.com/osrf/lrauv/blob/main/lrauv_gazebo_plugins/proto/lrauv_init.proto)
 message will be loaded.
 
 For example, loading without levels:
 
-`ign gazebo -v 4 portuguese_ledge.sdf`
+`gz sim -v 4 portuguese_ledge.sdf`
 
 <p align="center">
   <img width="70%" src="https://user-images.githubusercontent.com/5751272/159629754-9206a9fe-eeed-4afc-a516-5c25a9fbdaf6.png" alt="Portuguese Ledge no levels">
@@ -332,7 +332,7 @@ For example, loading without levels:
 
 And with levels:
 
-`ign gazebo -v 4 portuguese_ledge.sdf --levels`
+`gz sim -v 4 portuguese_ledge.sdf --levels`
 
 <p align="center">
   <img width="70%" src="https://user-images.githubusercontent.com/5751272/159813230-809d1cad-b3f5-457a-af19-3752bec0710f.gif" alt="Portuguese Ledge levels">
@@ -340,14 +340,14 @@ And with levels:
 
 ## Gazebo GUI and GUI Plugins
 
-Ignition window look and GUI Plugins config can be done through the XML file. More information on how to configure the GUI and Gazebo GUI plugin can be found [here](https://gazebosim.org/api/gui/6.4/config.html). This is an example for the Control Panel Plugin:
+Gazebo window look and GUI Plugins config can be done through the XML file. More information on how to configure the GUI and Gazebo GUI plugin can be found [here](https://gazebosim.org/api/gui/6.4/config.html). This is an example for the Control Panel Plugin:
 
 ```
       <plugin filename="ControlPanelPlugin" name="Tethys Controls">
-        <ignition-gui>
+        <gz-gui>
           <title>Tethys controls</title>
           <property type="string" key="state">docked_collapsed</property>
-        </ignition-gui>
+        </gz-gui>
       </plugin>
 ```
 
@@ -361,10 +361,10 @@ And here is an example:
 
 ```
 <plugin filename="ReferenceAxis" name="Reference axis">
-  <ignition-gui>
+  <gz-gui>
     <title>Reference axis</title>
     <property type="string" key="state">docked_collapsed</property>
-  </ignition-gui>
+  </gz-gui>
   <fsk>tethys</fsk>
 </plugin>
 ```
