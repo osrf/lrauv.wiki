@@ -148,7 +148,7 @@ This plugin adds a few reference frames to the 3D scene:
 
 Unfortunately, the floating text doesn't work on Ogre2 yet, so to see it, you need to use Ogre1:
 
-`ign gazebo buoyant_tethys.sdf -v 4 -r --render-engine=ogre`
+`gz sim buoyant_tethys.sdf -v 4 -r --render-engine=ogre`
 
 To learn more about how to set up the reference axis plugin:
 
