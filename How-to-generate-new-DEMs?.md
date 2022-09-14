@@ -13,7 +13,7 @@ The Gazebo Simulation uses [heightmaps](https://gazebosim.org/api/rendering/5.0/
 </sdf>
 ```
 
-This should show the Portuguese Ledge in the ignition gazebo GUI:
+This should show the Portuguese Ledge in the gazebo sim GUI:
 
 <p align="center">
   <img width="60%" src="https://user-images.githubusercontent.com/3855564/182604477-a24fd131-796d-47c8-a84d-3342742c5172.png" alt="Gazebo Sim Portuguese Ledge">
