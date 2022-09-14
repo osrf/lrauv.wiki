@@ -8,9 +8,9 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 
 | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | 
-| `/comms/internal` | [lrauv_ignition_plugins::msgs:: LRAUVInternalComms](Message-definitions#lrauvinternalcomms) | Default topic on which to send and listen for internal packets. A prefix can be set through conifiguration.|
-| `/comms/external/<address>/rx` | [lrauv_ignition_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |Topic on which this plugin will publish received messages. |
-| `/comms/external/<address>/tx` | [lrauv_ignition_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |This is where the plugin receives the data. |
+| `/comms/internal` | [lrauv_gazebo_plugins::msgs:: LRAUVInternalComms](Message-definitions#lrauvinternalcomms) | Default topic on which to send and listen for internal packets. A prefix can be set through conifiguration.|
+| `/comms/external/<address>/rx` | [lrauv_gaebo_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |Topic on which this plugin will publish received messages. |
+| `/comms/external/<address>/tx` | [lrauv_gazebo_plugins::msgs:: LRAUVAcousticMessage](Message-definitions#lrauvacousticmessage) |This is where the plugin receives the data. |
 
 ### [[Science Sensors System\|Architectural-Overview#science-sensors-system]]
 
@@ -78,22 +78,22 @@ Here are the topics clasified by the Plugin or Entity responsible of them.
 
 | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | 
-|`/tethys/command_topic`| [lrauv_ignition_plugins::msgs:: LRAUVCommand](Message-definitions#lrauvcommand) | Topic on which robot commands are received. |
-|`/tethys/state_topic`| [lrauv_ignition_plugins::msgs:: LRAUVState](Message-definitions#lrauvstate) | Topic on which robot state is published. |
+|`/tethys/command_topic`| [lrauv_gazebo_plugins::msgs:: LRAUVCommand](Message-definitions#lrauvcommand) | Topic on which robot commands are received. |
+|`/tethys/state_topic`| [lrauv_gazebo_plugins::msgs:: LRAUVState](Message-definitions#lrauvstate) | Topic on which robot state is published. |
 |`/tethys/navsat`| [gz::msgs::NavSat](https://gazebosim.org/api/msgs/8.4/classignition_1_1msgs_1_1NavSat.html) | Topic where NavSat reports position and velocity in spherical coordinates (latitude / longitude). Defined by `<topic>`. |
 
 ### [[World Comm Plugin|Architectural-Overview#world-comm-plugin]]
 
 | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | 
-| `/lrauv/init` | [lrauv_ignition_plugins::msgs::LRAUVInit](Message-definitions#lrauvinit) | Listens here to spawn new vehicles. |
+| `/lrauv/init` | [lrauv_gazebo_plugins::msgs::LRAUVInit](Message-definitions#lrauvinit) | Listens here to spawn new vehicles. |
 
 ### [[Range Bearing Plugin|Architectural-Overview#range-bearing]]
 
 | Topic | Message | Usage |
 | ----------- | ----------- | ----------- | 
-| `/tethys/range_bearing/requests` | [lrauv_ignition_plugins::msgs:: LRAUVRangeBearingRequest](Message-definitions#lrauvrangebearingrequest) | Topic where the plugin listens for range bearing requests. |
-| `/tethys/range_bearing/responses` | [lrauv_ignition_plugins::msgs:: LRAUVRangeBearingResponse](Message-definitions#lrauvrangebearingresponse) | Topic where the range bearing responses are published.|
+| `/tethys/range_bearing/requests` | [lrauv_gazebo_plugins::msgs:: LRAUVRangeBearingRequest](Message-definitions#lrauvrangebearingrequest) | Topic where the plugin listens for range bearing requests. |
+| `/tethys/range_bearing/responses` | [lrauv_gazebo_plugins::msgs:: LRAUVRangeBearingResponse](Message-definitions#lrauvrangebearingresponse) | Topic where the range bearing responses are published.|
 
 ### [Scene Broadcaster Plugin](https://gazebosim.org/api/gazebo/6.9/classignition_1_1gazebo_1_1systems_1_1SceneBroadcaster.html)
 
