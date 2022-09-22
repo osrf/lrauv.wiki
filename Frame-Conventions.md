@@ -4,7 +4,9 @@ The reference frame and conventions used in the LRAUV repository follow [those o
 
 Simulation is always performed in Cartesian coordinates (good old XYZ). They correspond to a [local tangent plane](https://en.wikipedia.org/wiki/Local_tangent_plane_coordinates) at a given point on the planetary surface. By default, this plane follows the ENU (East-North-Up) convention, as shown on the image below:
 
-![Local Tangent Plane](https://user-images.githubusercontent.com/1440739/156786820-f81d3871-2299-4c3d-a4c2-c1047a4e3b18.png)
+<p align="center">
+  <img width="40%" src="https://user-images.githubusercontent.com/1440739/156786820-f81d3871-2299-4c3d-a4c2-c1047a4e3b18.png" alt="Local Tangent Plane">
+</p>
 
 ## Spherical Coordinates Support
 
