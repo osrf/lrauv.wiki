@@ -12,6 +12,6 @@ Simulation is always performed in Cartesian coordinates (good old XYZ). They cor
 
 There is support for the use of real world latitude and longitude coordinates in its simulations using the [WGS84](https://en.wikipedia.org/wiki/World_Geodetic_System#1984_version) geodetic system. In order to use spherical coordinates, Gazebo will project coordinates expressed in the WGS84 frame to Cartesian and back.
 
-Users can define where the origin of the ENU coordinates sits on the surface of the planet in three different ways: through the SDF file, the GUI, or through an Gazebo Transport service call. [This tutorial](https://gazebosim.org/api/sim/6/spherical_coordinates.html) explains the steps needed to do so.
+Users can define where the origin of the ENU coordinates sits on the surface of the planet in three different ways: through the SDF file, the GUI, or through an Gazebo Transport service call. [This tutorial](https://gazebosim.org/api/sim/6/spherical_coordinates.html) explains the steps needed for the different ways to do so.
 
 Changing the world origin will only affect operations performed afterwards. For example, models already in the world will not be moved when the world origin's coordinates change.
