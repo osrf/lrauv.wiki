@@ -17,6 +17,12 @@ Gazebo is the toolbox of development libraries for simulation that is used to si
 
 `wget https://raw.githubusercontent.com/osrf/lrauv/main/docker/base/gz-garden.yaml`
 
+If you compile Gazebo from source, you should also export your `PYTHONPATH` to find the Python wrappers:
+
+```
+export PYTHONPATH=$PYTHONPATH:<path to your workspace>/install/lib/python
+```
+
 Alternatively, unstable binary packages for `Gazebo Garden` can also be installed from the nightly Gazebo repositories. Gazebo nightlies are packages released every night which can be used for different purposes like testing the last feature added to gazebo code. The nighly packages repository is designed to work together with the stable repository, so both need to be added:
 ```
 sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
