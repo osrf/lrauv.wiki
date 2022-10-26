@@ -14,7 +14,7 @@ docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix:ro --gpus all osrf/l
 
 or attach to the container and run `gz sim` manually.
 
-**Note**: you may have to authorize X access to run the simulation. One easy solution is to run `xhost+` and `xhost-` before and after running the container. This will allow any application to access the window manager while the simulation is running. Exercise with care. If in doubt, use containerized workspaces, which rely on a safer mechanism to achieve this.
+**Note**: you may have to authorize X access to run the simulation. One easy solution is to run `xhost +` and `xhost -` before and after running the container. This will allow any application to access the window manager while the simulation is running. Exercise with care. If in doubt, use containerized workspaces, which rely on a safer mechanism to achieve this.
 
 **Note**: at the moment, these Docker images require Nvidia graphics. Make sure you have a recent version of [Docker](https://docs.docker.com/) and [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker) installed if so required by your Docker version. 
 
