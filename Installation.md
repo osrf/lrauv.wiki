@@ -121,7 +121,6 @@ Now, you can build the workspace:
 ```
 export MESA_GL_VERSION_OVERRIDE=3.3
 colcon build
-
 ```
 
 To join in a separate terminal, simply `./enter` the workspace again. 
