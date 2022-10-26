@@ -108,7 +108,13 @@ wget https://raw.githubusercontent.com/osrf/lrauv/main/tools/setup/workspace.sh 
 
 It'll prompt for a workspace directory, or default to the current working directory if none is provided, and then proceed with the build of Docker images. Note this may take a while.
 
-Once it's done with the build, run the `./enter` script at the workspace root. When executed, this script will run the container, mount the workspace into it, and attach the terminal. 
+Once it's done with the build, run the `./enter` script at the workspace root.
+
+```
+./enter
+```
+
+When executed, this script will run the container, mount the workspace into it, and attach the terminal. 
 
 Now, you can build the workspace:
 
