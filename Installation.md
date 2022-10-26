@@ -9,7 +9,7 @@ docker build --target lrauv -t osrf/lrauv:latest -f tools/setup/Dockerfile https
 You may then run a sample simulation:
 
 ```sh
-docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix:ro --gpus all osrf/lrauv:latest
+docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix:ro -e MESA_GL_VERSION_OVERRIDE=3.3 --gpus all osrf/lrauv:latest
 ```
 
 or attach to the container and run `gz sim` manually.
@@ -113,7 +113,9 @@ Once it's done with the build, run the `./enter` script at the workspace root. W
 Now, you can build the workspace:
 
 ```
+export MESA_GL_VERSION_OVERRIDE=3.3
 colcon build
+
 ```
 
 To join in a separate terminal, simply `./enter` the workspace again. 
