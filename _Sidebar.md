@@ -27,7 +27,7 @@
 
 ### Development
 ***
-(FUTURE)[[Work environment]]
+[[Work environment]]
 
 [[Debugging]]
 
