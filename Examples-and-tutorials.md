@@ -96,7 +96,7 @@ Alternatively, they can be changed prior to compilation in the world SDF under
 
 Launch the Gazebo simulation:
 ```
-gz sim tehys_at_empty_environment.sdf
+gz sim tethys_at_empty_environment.sdf
 ```
 For verbose debug output, add `--verbose 4`.
 
