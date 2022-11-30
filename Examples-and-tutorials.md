@@ -82,7 +82,7 @@ Once inside a container, source the colcon workspaces:
 This needs to be done for each terminal.
 
 ### Run the Gazebo simulation
-
+> :warning: This section is meant for people with access to MBARI's LRAUV controller.
 For ease of development, the following world is set up to run at a real time
 factor (RTF) of 0 (as fast as possible) and a step size of 0.02 seconds.
 That is significantly faster than the default Gazebo setting of RTF 1 and
