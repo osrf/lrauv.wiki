@@ -12,8 +12,15 @@ source the colcon workspace and run:
 
 ```
 . install/setup.bash
-gz sim buoyant_tethys.sdf
+gz sim empty_environment.sdf
 ```
+You will see an empty world. You may want to spawn a vehicle using the gui. First open the "Spawn LRAUVs" panel on the right side:
+
+![image](https://user-images.githubusercontent.com/542272/204740422-980d071d-326a-495e-bbcf-f68090895fc6.png)
+
+Click the `SPAWN!` button. You should see the following work space:
+
+![image](https://user-images.githubusercontent.com/542272/204740891-66aa5e77-c25a-4d6e-b473-6c9975edcc4f.png)
 
 You should see Gazebo Sim with the LRAUV like this:
 
