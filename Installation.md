@@ -37,10 +37,6 @@ Gazebo is the toolbox of development libraries for simulation that is used to si
 
 Instructions on how to compile and install Gazebo Garden from source can be found [here](https://gazebosim.org/docs/garden/install_ubuntu_src).
 
-**NOTE:** The latest source in this repository will need specific changes on some of the gazebo libraries. Instead of the Gazebo Garden collection file it is recommended to use the following repos file when [getting the sources](https://gazebosim.org/docs/garden/install_ubuntu_src#getting-the-sources):
-
-`wget https://raw.githubusercontent.com/osrf/lrauv/main/tools/setup/gz-garden.yaml`
-
 Alternatively, unstable binary packages for `Gazebo Garden` can also be installed from the nightly Gazebo repositories. Gazebo nightlies are packages released every night which can be used for different purposes like testing the last feature added to gazebo code. The nightly packages repository is designed to work together with the stable repository, so both need to be added:
 ```
 sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
