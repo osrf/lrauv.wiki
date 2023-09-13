@@ -18,7 +18,7 @@ or attach to the container and run `gz sim` manually.
 
 **Note**: at the moment, these Docker images require Nvidia graphics. Make sure you have a recent version of [Docker](https://docs.docker.com/) and [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker) installed if so required by your Docker version.
 
-**Note**: If you fall into this error:
+**Note**: If you fall into [this error](https://github.com/osrf/lrauv/issues/285):
 
 ```
 fixuid: fixuid should only ever be used on development systems. DO NOT USE IN PRODUCTION
