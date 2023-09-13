@@ -16,7 +16,22 @@ or attach to the container and run `gz sim` manually.
 
 **Note**: you may have to authorize X access to run the simulation. One easy solution is to run `xhost +` and `xhost -` before and after running the container. This will allow any application to access the window manager while the simulation is running. Exercise with care. If in doubt, use containerized workspaces, which rely on a safer mechanism to achieve this.
 
-**Note**: at the moment, these Docker images require Nvidia graphics. Make sure you have a recent version of [Docker](https://docs.docker.com/) and [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker) installed if so required by your Docker version. 
+**Note**: at the moment, these Docker images require Nvidia graphics. Make sure you have a recent version of [Docker](https://docs.docker.com/) and [nvidia-docker](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker) installed if so required by your Docker version.
+
+**Note**: If you fall into this error:
+
+```
+fixuid: fixuid should only ever be used on development systems. DO NOT USE IN PRODUCTION
+fixuid: runtime UID '1000' already matches container user 'developer' UID
+fixuid: runtime GID '1000' already matches container group 'developer' GID
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-developer'
+libGL error: MESA-LOADER: failed to retrieve device information
+intel_do_flush_locked failed: Invalid argument
+```
+
+You might need to mount the `/dev/dri` device as follows:
+
+`docker run --rm -e DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix:ro -e MESA_GL_VERSION_OVERRIDE=3.3 --gpus all --device=/dev/dri:/dev/dri osrf/lrauv:latest`
 
 ## Build from source
 
